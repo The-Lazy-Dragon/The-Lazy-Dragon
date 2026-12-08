@@ -89,7 +89,7 @@ This is most of what I build. Node.js and discord.js with SQLite for state, one 
 
 ## Projects
 
-### [tearyu-datamorph](https://github.com/The-Lazy-Dragon/tearyu-datamorph) `v1.1.0` · FEATURED
+### [tearyu-datamorph](https://github.com/The-Lazy-Dragon/datamorph) `v1.1.0` · FEATURED
 > Data format converter. 9 bidirectional formats (CSV, JSON, XML, YAML, TOML, TSV, NDJSON, Excel, HTML tables), 91 passing tests, and three interfaces: desktop GUI, CLI, and a live web converter. Python, tkinter, PyInstaller.
 
 [![Stars](https://img.shields.io/github/stars/The-Lazy-Dragon/tearyu-datamorph?style=flat-square&color=00fff7&labelColor=182433)](https://github.com/The-Lazy-Dragon/tearyu-datamorph)
