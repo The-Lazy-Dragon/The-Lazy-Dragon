@@ -1,0 +1,27 @@
+:root {
+  --navy: #182433;
+  --panel: #213349;
+  --line: #34506E;
+  --cyan: #00FFF7;
+  --red: #FF153F;
+  --mist: #D4E0EB;
+  --mist-dim: #9FB3C6;
+
+  --font-display: "Chakra Petch", "Arial Narrow", sans-serif;
+  --font-text: "Hanken Grotesk", system-ui, sans-serif;
+
+  --step--1: 0.875rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.5rem;
+  --step-2: 2.25rem;
+  --step-3: clamp(2.5rem, 6vw, 4.5rem);
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 2rem;
+  --space-4: 4rem;
+  --space-5: 6rem;
+
+  --clip: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+  --move: 260ms cubic-bezier(.2, .7, .2, 1);
+}
