@@ -291,11 +291,14 @@ body.lock-scroll{overflow:hidden}html:has(body.lock-scroll){overflow:hidden}
 #ach-btn{font-family:'Share Tech Mono',monospace;font-size:.7rem;letter-spacing:2px}
 .project-icon{font-family:'Orbitron','Noto Sans JP',sans-serif;font-size:1.6rem;line-height:1;color:var(--accent);margin-bottom:1rem}
 .social-icon,.game-icon{font-family:'Orbitron',sans-serif;font-size:.65rem;letter-spacing:1px;color:var(--accent);border:1px solid var(--mid);min-width:2.4rem;height:2.4rem;display:flex;align-items:center;justify-content:center}
+.locked-card{border-style:dashed}
+#card-skills .proj-link{color:var(--dim)}#card-skills .proj-link[href]{color:var(--accent)}
 </style>
 </head>
 <body>
+<!-- psst: open the terminal with ~ and type vault -->
 
-<div id="loading"><div id="load-symbol">◌</div><div id="load-text">Initializing . . .</div></div>
+<div id="loading"><div id="load-symbol">◌</div><div id="load-text">waking the dragon . . .</div></div>
 <div id="cursor">◌</div>
 <canvas id="trail-canvas"></canvas>
 <canvas id="click-canvas"></canvas>
@@ -324,11 +327,13 @@ body.lock-scroll{overflow:hidden}html:has(body.lock-scroll){overflow:hidden}
     <canvas id="game-canvas" width="340" height="420"></canvas>
     <div id="game-select-screen" class="game-screen show">
       <div class="gs-title" style="color:var(--accent)">CHOOSE<br>YOUR FATE</div>
-      <div class="gs-sub">Two games. One pride.<br>D-Pad / swipe on canvas for mobile.</div>
+      <div class="gs-sub">Five games. One pride.<br>D-Pad / swipe on canvas for mobile.</div>
       <div class="gs-btn-row">
         <button class="gs-btn red clickable" onclick="selectGame('dragon')">DRAGON<br><span style="font-size:.58rem;opacity:.7">Dodge fireballs · 10s · Easy</span></button>
         <button class="gs-btn clickable" onclick="selectGame('breakout')" style="border-color:#e8b85b;color:#e8b85b">BREAKOUT<br><span style="font-size:.58rem;opacity:.7">Break bricks · Medium</span></button>
         <button class="gs-btn clickable" onclick="selectGame('snake')">SNAKE<br><span style="font-size:.58rem;opacity:.7">Score 80 to win · Hard</span></button>
+        <button class="gs-btn clickable" onclick="selectGame('typer')" style="border-color:#b5e853;color:#b5e853">CODE TYPER<br><span style="font-size:.58rem;opacity:.7">12 words · 45s · Keyboard</span></button>
+        <button class="gs-btn clickable" onclick="selectGame('memory')" style="border-color:#ff153f;color:#ff153f">KANJI MATCH<br><span style="font-size:.58rem;opacity:.7">8 pairs · 24 moves</span></button>
       </div>
     </div>
     <div id="game-over-screen" class="game-screen">
@@ -347,7 +352,7 @@ body.lock-scroll{overflow:hidden}html:has(body.lock-scroll){overflow:hidden}
     <div id="game-win-screen" class="game-screen">
       <div class="gs-title" style="color:var(--accent)">YOU WIN!</div>
       <div class="gs-sub">Brave adventurer...<br>your prize awaits.</div>
-      <div id="win-bar-wrap" style="width:80%;background:#1a1a1a;border:1px solid var(--accent);height:8px;margin-top:.5rem"><div id="win-bar" style="height:100%;background:var(--accent);width:0%;transition:width 3s linear"></div></div>
+      <div id="win-bar-wrap" style="width:80%;background:#1a1a1a;border:1px solid var(--accent);height:8px;margin-top:.5rem"><div id="win-bar" style="height:100%;background:var(--accent);width:0%;transition:width 1.2s linear"></div></div>
       <div id="win-bar-text" style="font-size:.6rem;letter-spacing:2px;color:var(--dim);margin-top:.3rem">LOADING PRIZE...</div>
     </div>
   </div>
@@ -367,8 +372,8 @@ body.lock-scroll{overflow:hidden}html:has(body.lock-scroll){overflow:hidden}
   <div id="rick-title">🎉 CONGRATULATIONS BRAVE ADVENTURER 🎉<br><span style="font-family:'Share Tech Mono';font-size:.72rem;letter-spacing:2px">// your prize is loading //</span></div>
   <div id="rick-count">3</div>
   <div id="rick-msg">Preparing your reward...</div>
-  <iframe id="rick-frame" style="display:none;width:min(560px,90vw);aspect-ratio:16/9;border:2px solid var(--danger);box-shadow:var(--glow-red)" src="" frameborder="0" allow="autoplay;encrypted-media;fullscreen" allowfullscreen></iframe>
-  <div id="rick-redirect-msg" style="display:none;font-size:.8rem;letter-spacing:2px;color:var(--accent);text-align:center;max-width:400px;line-height:2">🎵 You've been rickrolled.<br><span style="color:var(--dim);font-size:.7rem">Opening in a new tab because YouTube hates fun.</span></div>
+  <iframe id="rick-frame" style="display:none;width:min(560px,90vw);aspect-ratio:16/9;border:2px solid var(--danger);box-shadow:var(--glow-red)" src="" frameborder="0" allow="autoplay;encrypted-media;fullscreen" referrerpolicy="strict-origin-when-cross-origin" title="prize" allowfullscreen></iframe>
+  <div id="rick-redirect-msg" style="display:none;font-size:.8rem;letter-spacing:2px;color:var(--accent);text-align:center;max-width:400px;line-height:2">🎵 You've been rickrolled.<br><span style="color:var(--dim);font-size:.7rem">Opening in a new tab because YouTube hates fun. Blocked by your browser? Hit the button.</span></div>
   <a id="rick-prize-btn" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" rel="noopener" class="clickable" style="display:none;font-family:'Orbitron',sans-serif;font-size:.85rem;font-weight:700;letter-spacing:3px;padding:.9rem 2rem;background:var(--danger);color:#fff;border:none;text-transform:uppercase;animation:orbPulse 1.5s infinite;box-shadow:var(--glow-red);text-decoration:none">🎵 OPEN RICKROLL ↗</a>
   <a id="rick-close" href="#" class="clickable" onclick="closeRick();return false" style="display:none">[ i knew it. close. ]</a>
 </div>
@@ -381,7 +386,7 @@ body.lock-scroll{overflow:hidden}html:has(body.lock-scroll){overflow:hidden}
     <div class="cr-divider"></div>
     <div class="cr-section"><div class="cr-role">Written · Directed · Coded · Designed by</div><div class="cr-name gold">怠竜 TEARYŪ</div><div class="cr-name gold">THE LAZY DRAGON</div></div>
     <div class="cr-divider"></div>
-    <div class="cr-section"><div class="cr-role">Produced at</div><div class="cr-name">3:00 AM – 4:00 AM</div><div class="cr-note">multiple nights<br>no sleep was harmed<br>(sleep was absolutely harmed)</div></div>
+    <div class="cr-section"><div class="cr-role">Produced at</div><div class="cr-name">Whenever, within reason</div><div class="cr-note">multiple evenings<br>sleep was fully respected<br>(8 hours. non-negotiable.)</div></div>
     <div class="cr-divider"></div>
     <div class="cr-section"><div class="cr-role">Special Thanks</div><div class="cr-name cyan">Man United FC</div><div class="cr-note">for the ongoing emotional damage<br>GGMU regardless. Forever red.</div></div>
     <div class="cr-section"><div class="cr-role">Special Thanks</div><div class="cr-name cyan">Lionel Messi</div><div class="cr-note">the undisputed GOAT. full stop.<br>no argument. no debate.</div></div>
@@ -393,7 +398,7 @@ body.lock-scroll{overflow:hidden}html:has(body.lock-scroll){overflow:hidden}
     <div class="cr-section"><div class="cr-role">No Thanks Whatsoever To</div><div class="cr-name red">Mobile Legends: Bang Bang</div><div class="cr-note">for professionally testing my patience<br>95.2% Alucard WR and STILL tilted<br>roam diff every single game<br>i need a break tbh</div></div>
     <div class="cr-section"><div class="cr-role">No Thanks To</div><div class="cr-name red">Football Manager</div><div class="cr-note">you know what you did<br>the 97th minute goal<br>i will never forgive you</div></div>
     <div class="cr-section"><div class="cr-role">No Thanks To</div><div class="cr-name red">Oil Money Clubs</div><div class="cr-note">you know who you are<br>GGMU</div></div>
-    <div class="cr-section"><div class="cr-role">No Thanks To</div><div class="cr-name red">Sleep</div><div class="cr-note">for not happening<br>not even once</div></div>
+    <div class="cr-section"><div class="cr-role">Special Thanks</div><div class="cr-name cyan">Sleep</div><div class="cr-note">for finally showing up<br>best update of the year</div></div>
     <div class="cr-divider"></div>
     <div class="cr-section"><div class="cr-role">Built With</div><div class="cr-note">HTML · CSS · JavaScript<br>Node.js · React · Python<br>Zero frameworks. Zero installs.<br>One file. Always.</div></div>
     <div class="cr-divider"></div>
@@ -445,6 +450,7 @@ body.lock-scroll{overflow:hidden}html:has(body.lock-scroll){overflow:hidden}
   <ul class="nav-links">
     <li><a href="#about"    class="clickable">About</a></li>
     <li><a href="#projects" class="clickable">Projects</a></li>
+    <li><a href="#bots"     class="clickable">Bots</a></li>
     <li><a href="#stack"    class="clickable">Stack</a></li>
     <li><a href="#gaming"   class="clickable">Gaming</a></li>
     <li><a href="#contact"  class="clickable">Contact</a></li>
@@ -523,11 +529,23 @@ body.lock-scroll{overflow:hidden}html:has(body.lock-scroll){overflow:hidden}
       <div class="project-badges"><span class="badge cyan">Chrome Extension</span><span class="badge">Custom Images</span><span class="badge red">Spin + Breathe</span><span class="badge">Presets</span><span class="badge">Android + iOS</span></div>
       <div class="project-links"><a href="https://github.com/The-Lazy-Dragon/Tearyu-Deadshot-Crosshair" target="_blank" rel="noopener" class="proj-link clickable">GitHub ↗</a></div>
     </div>
+    <div class="project-card red-accent reveal locked-card" id="card-skills"><div class="project-icon">鍵</div><div class="project-name">Tearyū Skill Files</div><div class="project-version" id="skills-ver">11 Claude skills · Locked</div><div class="project-desc">Bot building, security, humanizer, Yapper tools and more in one zip. It is locked behind a cipher. Open the terminal with ~ and type vault. Winning the games drops hints.</div><div class="project-links" id="skills-links"><span class="proj-link">Locked</span></div></div>
+  </div>
+</section>
+
+<section id="bots">
+  <div class="section-header reveal"><span class="section-num">03 //</span><h2 class="section-title">Bots</h2><div class="section-line"></div></div>
+  <div class="projects-grid">
+    <div class="project-card reveal" id="bot-nelly"><div class="project-icon">煙</div><div class="project-name">Nelly Smokes</div><div class="project-version">Discord bot</div><div class="project-desc">Virtual smokes, drinks and a vape with a real battery and juice tank. Economy, minigames, and it works in DMs and group chats. 110 custom emojis, tested end to end.</div><div class="project-badges"><span class="badge cyan">Node.js</span><span class="badge">discord.js 14</span><span class="badge">SQLite</span></div></div>
+    <div class="project-card reveal" id="bot-banquet"><div class="project-icon">宴</div><div class="project-name">宴の給仕</div><div class="project-version">Attendant of the Dragon Banquet</div><div class="project-desc">Game and event bot. UNO with several modes, truth or dare, and a full card emoji set.</div><div class="project-badges"><span class="badge cyan">Node.js</span><span class="badge">Discord API</span></div></div>
+    <div class="project-card reveal" id="bot-ryugu"><div class="project-icon">竜</div><div class="project-name">Ryugu-Bot</div><div class="project-version">Discord + Yapper</div><div class="project-desc">RPG and economy bot. Runs on Discord and is being ported to Yapper, both kept in step.</div><div class="project-badges"><span class="badge cyan">Node.js</span><span class="badge">SQLite</span><span class="badge">Web APIs</span></div></div>
+    <div class="project-card reveal" id="bot-idle"><div class="project-icon">放</div><div class="project-name">Idle RPG</div><div class="project-version">Discord bot</div><div class="project-desc">An idle game that runs in chat, with its own custom emoji and asset set.</div><div class="project-badges"><span class="badge cyan">Node.js</span><span class="badge">SQLite</span></div></div>
+    <div class="project-card reveal" id="bot-cafe"><div class="project-icon">茶</div><div class="project-name">Maid Cafe</div><div class="project-version">Discord + Yapin'</div><div class="project-desc">Roleplay cafe bot, rebuilt for Yapin' on a database shared with the Discord version.</div><div class="project-badges"><span class="badge cyan">Node.js</span><span class="badge">SQLite</span></div></div>
   </div>
 </section>
 
 <section id="stack">
-  <div class="section-header reveal"><span class="section-num">03 //</span><h2 class="section-title">Stack</h2><div class="section-line"></div></div>
+  <div class="section-header reveal"><span class="section-num">04 //</span><h2 class="section-title">Stack</h2><div class="section-line"></div></div>
   <div class="stack-grid reveal">
     <div class="stack-group">
       <div class="stack-group-title">// Comfortable With</div>
@@ -537,13 +555,13 @@ body.lock-scroll{overflow:hidden}html:has(body.lock-scroll){overflow:hidden}
       <div class="stack-group-title">// Basic Understanding</div>
       <div class="stack-items"><div class="stack-item learning">Unreal Engine</div><div class="stack-item learning">Unity</div><div class="stack-item learning">Game Dev</div></div><br>
       <div class="stack-group-title">// Chaotic Good</div>
-      <div class="stack-items"><div class="stack-item chaotic">DLL Manipulation</div><div class="stack-item chaotic">CSV Wrangling</div><div class="stack-item chaotic">3AM Judgement</div></div>
+      <div class="stack-items"><div class="stack-item chaotic">DLL Manipulation</div><div class="stack-item chaotic">CSV Wrangling</div><div class="stack-item chaotic">Questionable Judgement</div></div>
     </div>
   </div>
 </section>
 
 <section id="gaming">
-  <div class="section-header reveal"><span class="section-num">04 //</span><h2 class="section-title">Gaming IDs</h2><div class="section-line"></div></div>
+  <div class="section-header reveal"><span class="section-num">05 //</span><h2 class="section-title">Gaming IDs</h2><div class="section-line"></div></div>
   <div class="gaming-grid">
     <div class="game-card reveal">
       <div class="game-header"><div class="game-icon">ML</div><div><div class="game-title">Mobile Legends</div><div class="game-subtitle">Bang Bang · Roam Main</div></div></div>
@@ -573,7 +591,7 @@ body.lock-scroll{overflow:hidden}html:has(body.lock-scroll){overflow:hidden}
         <div class="game-stat"><span class="stat-key">Clan</span><span class="stat-val">TheLazyDragon</span></div>
       </div>
       <div class="game-card reveal">
-        <div class="game-header"><div class="game-icon">PC</div><div><div class="game-title">Also Playing</div><div class="game-subtitle">When not coding at 3AM</div></div></div>
+        <div class="game-header"><div class="game-icon">PC</div><div><div class="game-title">Also Playing</div><div class="game-subtitle">When not coding</div></div></div>
         <div class="game-stat"><span class="stat-key">PC</span><span class="stat-val">Rimworld · Project Zomboid · Kenshi</span></div>
         <div class="game-stat"><span class="stat-key">PC</span><span class="stat-val">Necesse · HoopLand</span></div>
         <div class="game-stat"><span class="stat-key">Mobile</span><span class="stat-val">MLBB · HoopLand</span></div>
@@ -584,7 +602,7 @@ body.lock-scroll{overflow:hidden}html:has(body.lock-scroll){overflow:hidden}
 </section>
 
 <section id="contact">
-  <div class="section-header reveal"><span class="section-num">05 //</span><h2 class="section-title">Find Me</h2><div class="section-line"></div></div>
+  <div class="section-header reveal"><span class="section-num">06 //</span><h2 class="section-title">Find Me</h2><div class="section-line"></div></div>
   <div class="socials-grid reveal">
     <a href="https://github.com/The-Lazy-Dragon" target="_blank" rel="noopener" class="social-card clickable"><div class="social-icon">GH</div><div><div class="social-label">GitHub</div><div class="social-handle">@The-Lazy-Dragon</div></div></a>
     <a href="https://discord.com/users/1510613368866865244" target="_blank" class="social-card clickable" rel="noopener"><div class="social-icon">DC</div><div><div class="social-label">Discord</div><div class="social-handle">slept.dae</div></div></a>
@@ -855,18 +873,18 @@ function dragonStart(){if(D.raf)cancelAnimationFrame(D.raf);D.raf=null;D.player=
 function dragonLoop(now){
   if(!D.active||currentGame!=='dragon')return;
   if(D.phase==='playing'){
-    const dt=Math.min((now-D.lastTime)/1000,.05);D.lastTime=now;D.timer-=dt;
+    const dt=Math.min((now-D.lastTime)/1000,.05);D.lastTime=now;D.timer-=dt;const f=dt*60;
     if(D.timer<=0){D.timer=0;gameWin();return}
     D.spawnTimer+=dt*1000;const interval=Math.max(350,1100-(10-D.timer)*80);
     if(D.spawnTimer>=interval){D.spawnTimer=0;const sp=1.8+Math.random()*2.5+(10-D.timer)*.25;D.enemies.push({x:Math.random()*(GW-30),y:-30,w:28,h:28,speed:sp})}
     const p=D.player;
-    if(D.keys['ArrowLeft']||D.keys['a']||D.keys['left'])p.x-=p.speed;
-    if(D.keys['ArrowRight']||D.keys['d']||D.keys['right'])p.x+=p.speed;
-    if(D.keys['ArrowUp']||D.keys['w']||D.keys['up'])p.y-=p.speed;
-    if(D.keys['ArrowDown']||D.keys['s']||D.keys['down'])p.y+=p.speed;
+    if(D.keys['ArrowLeft']||D.keys['a']||D.keys['left'])p.x-=p.speed*f;
+    if(D.keys['ArrowRight']||D.keys['d']||D.keys['right'])p.x+=p.speed*f;
+    if(D.keys['ArrowUp']||D.keys['w']||D.keys['up'])p.y-=p.speed*f;
+    if(D.keys['ArrowDown']||D.keys['s']||D.keys['down'])p.y+=p.speed*f;
     p.x=Math.max(0,Math.min(GW-p.w,p.x));p.y=Math.max(0,Math.min(GH-p.h,p.y));
     if(D.invTimer>0)D.invTimer-=dt;
-    for(let i=D.enemies.length-1;i>=0;i--){const e=D.enemies[i];e.y+=e.speed;if(e.y>GH+40){D.enemies.splice(i,1);continue}if(D.invTimer<=0&&p.x<e.x+e.w&&p.x+p.w>e.x&&p.y<e.y+e.h&&p.y+p.h>e.y){D.enemies.splice(i,1);D.lives--;D.invTimer=1.2;playHit();if(D.lives<=0){unlockAch('skill');gameDragonLose();return}}}
+    for(let i=D.enemies.length-1;i>=0;i--){const e=D.enemies[i];e.y+=e.speed*f;if(e.y>GH+40){D.enemies.splice(i,1);continue}if(D.invTimer<=0&&p.x<e.x+e.w&&p.x+p.w>e.x&&p.y<e.y+e.h&&p.y+p.h>e.y){D.enemies.splice(i,1);D.lives--;D.invTimer=1.2;playHit();if(D.lives<=0){unlockAch('skill');gameDragonLose();return}}}
     dragonDraw();
   }
   D.raf=requestAnimationFrame(t=>dragonLoop(t));
@@ -958,7 +976,7 @@ function restartCurrent(){hideAllScreens();if(currentGame==='dragon'){D.active=f
 function showSelectScreen(){D.active=false;SN.active=false;BR.active=false;currentGame='none';cancelAnimationFrame(D.raf);cancelAnimationFrame(SN.raf);cancelAnimationFrame(BR.raf);hideAllScreens();document.getElementById('game-select-screen').classList.add('show')}
 function hideAllScreens(){['game-select-screen','game-over-screen','game-win-screen','game-lore-screen'].forEach(id=>{const el=document.getElementById(id);if(el)el.classList.remove('show')})}
 let winTimeouts=[];
-function gameWin(){if(currentGame==='none')return;D.active=false;SN.active=false;BR.active=false;cancelAnimationFrame(D.raf);cancelAnimationFrame(SN.raf);cancelAnimationFrame(BR.raf);playWin();unlockAch('win');hideAllScreens();const ws=document.getElementById('game-win-screen');if(ws)ws.classList.add('show');winTimeouts.push(setTimeout(()=>{const wb=document.getElementById('win-bar');if(wb)wb.style.width='100%'},100));winTimeouts.push(setTimeout(()=>{const wt=document.getElementById('win-bar-text');if(wt)wt.textContent='PRIZE UNLOCKED. OPENING...'},3000));winTimeouts.push(setTimeout(()=>{closeGame();showRick()},3800))}
+function gameWin(){if(currentGame==='none')return;D.active=false;SN.active=false;BR.active=false;cancelAnimationFrame(D.raf);cancelAnimationFrame(SN.raf);cancelAnimationFrame(BR.raf);playWin();unlockAch('win');hideAllScreens();const ws=document.getElementById('game-win-screen');if(ws)ws.classList.add('show');winTimeouts.push(setTimeout(()=>{const wb=document.getElementById('win-bar');if(wb)wb.style.width='100%'},100));winTimeouts.push(setTimeout(()=>{const wt=document.getElementById('win-bar-text');if(wt)wt.textContent='PRIZE UNLOCKED. OPENING...'},1000));winTimeouts.push(setTimeout(()=>{closeGame();showRick()},1400))}
 function startGame(){document.getElementById('dragon-overlay').style.opacity='1';document.getElementById('dragon-overlay').style.pointerEvents='all';showSelectScreen();attachClickables()}
 function closeGame(){winTimeouts.forEach(clearTimeout);winTimeouts=[];D.active=false;SN.active=false;BR.active=false;cancelAnimationFrame(D.raf);cancelAnimationFrame(SN.raf);cancelAnimationFrame(BR.raf);document.getElementById('dragon-overlay').style.opacity='0';document.getElementById('dragon-overlay').style.pointerEvents='none';const wb=document.getElementById('win-bar');if(wb)wb.style.width='0%';}
 
@@ -974,17 +992,17 @@ function brStart(){
   BR.paddle={x:GW/2-45,y:GH-25,w:90,h:11,speed:6};
   const a=(-50+Math.random()*100)*Math.PI/180;
   BR.ball={x:GW/2,y:GH-60,vx:4*Math.sin(a),vy:-4*Math.abs(Math.cos(a)),r:8};
-  BR.lives=3;BR.score=0;BR.launched=false;BR.keys={};brInit();
+  BR.lives=3;BR.score=0;BR.launched=false;BR.keys={};BR.last=0;brInit();
   BR.active=true;BR.raf=requestAnimationFrame(t=>brLoop(t));
 }
-function brLoop(now){if(!BR.active||currentGame!=='breakout')return;brUpdate();brDraw();BR.raf=requestAnimationFrame(t=>brLoop(t))}
+function brLoop(now){if(!BR.active||currentGame!=='breakout')return;const dt=Math.min((now-(BR.last||now))/1000,.05);BR.last=now;BR.f=dt*60;brUpdate();brDraw();BR.raf=requestAnimationFrame(t=>brLoop(t))}
 function brUpdate(){
-  const p=BR.paddle,b=BR.ball;
-  if(BR.keys['ArrowLeft']||BR.keys['a']||BR.keys['left'])p.x-=p.speed;
-  if(BR.keys['ArrowRight']||BR.keys['d']||BR.keys['right'])p.x+=p.speed;
+  const p=BR.paddle,b=BR.ball,f=BR.f||1;
+  if(BR.keys['ArrowLeft']||BR.keys['a']||BR.keys['left'])p.x-=p.speed*f;
+  if(BR.keys['ArrowRight']||BR.keys['d']||BR.keys['right'])p.x+=p.speed*f;
   p.x=Math.max(0,Math.min(GW-p.w,p.x));
   if(!BR.launched){b.x=p.x+p.w/2;b.y=p.y-b.r-2;return}
-  b.x+=b.vx;b.y+=b.vy;
+  b.x+=b.vx*f;b.y+=b.vy*f;
   if(b.x-b.r<0){b.x=b.r;b.vx=Math.abs(b.vx)}
   if(b.x+b.r>GW){b.x=GW-b.r;b.vx=-Math.abs(b.vx)}
   if(b.y-b.r<0){b.y=b.r;b.vy=Math.abs(b.vy)}
@@ -1042,18 +1060,19 @@ GC.addEventListener('touchmove',e=>{
 
 // KEYBOARD
 document.addEventListener('keydown',e=>{
-  D.keys[e.key]=true;
-  BR.keys[e.key]=true;
-  if(e.key==='ArrowLeft'||e.key==='a'){if(SN.dir.x!==1)SN.nextDir={x:-1,y:0}}
-  if(e.key==='ArrowRight'||e.key==='d'){if(SN.dir.x!==-1)SN.nextDir={x:1,y:0}}
-  if(e.key==='ArrowUp'||e.key==='w'){if(SN.dir.y!==1)SN.nextDir={x:0,y:-1}}
-  if(e.key==='ArrowDown'||e.key==='s'){if(SN.dir.y!==-1)SN.nextDir={x:0,y:1}}
-  if(e.key===' '&&currentGame==='breakout'&&!BR.launched)BR.launched=true;
-  if(e.key==='Escape'){closeGame();closeRick();closeCredits();closeQuiz();closeTerm()}
-  kseq.push(e.key);if(kseq.length>KONAMI.length)kseq.shift();
+  const k=e.key.length===1?e.key.toLowerCase():e.key;
+  D.keys[k]=true;
+  BR.keys[k]=true;
+  if(k==='ArrowLeft'||k==='a'){if(SN.dir.x!==1)SN.nextDir={x:-1,y:0}}
+  if(k==='ArrowRight'||k==='d'){if(SN.dir.x!==-1)SN.nextDir={x:1,y:0}}
+  if(k==='ArrowUp'||k==='w'){if(SN.dir.y!==1)SN.nextDir={x:0,y:-1}}
+  if(k==='ArrowDown'||k==='s'){if(SN.dir.y!==-1)SN.nextDir={x:0,y:1}}
+  if(k===' '&&currentGame==='breakout'&&!BR.launched)BR.launched=true;
+  if(k==='Escape'){closeGame();closeRick();closeCredits();closeQuiz();closeTerm()}
+  kseq.push(k);if(kseq.length>KONAMI.length)kseq.shift();
   if(JSON.stringify(kseq)===JSON.stringify(KONAMI))toggleKonami();
 });
-document.addEventListener('keyup',e=>{D.keys[e.key]=false;BR.keys[e.key]=false});
+document.addEventListener('keyup',e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;D.keys[k]=false;BR.keys[k]=false});
 function dpadPress(d){D.keys[d]=true;BR.keys[d]=true;if(d==='left'&&SN.dir.x!==1)SN.nextDir={x:-1,y:0};if(d==='right'&&SN.dir.x!==-1)SN.nextDir={x:1,y:0};if(d==='up'&&SN.dir.y!==1)SN.nextDir={x:0,y:-1};if(d==='down'&&SN.dir.y!==-1)SN.nextDir={x:0,y:1}}
 function dpadRelease(d){D.keys[d]=false;BR.keys[d]=false}
 
@@ -1214,12 +1233,12 @@ const TERM_CMDS={
     cmds.forEach((c,i)=>setTimeout(()=>{out.innerHTML+=`<div style="color:var(--accent);padding-left:1rem">→ ${c}</div>`;out.scrollTop=out.scrollHeight},i*80));
     return null;
   },
-  about:()=>`<span style="color:#e8b85b">怠竜 Tearyū</span>\nBSc IT\nNepali · Filipino/Spanish/Chinese\nBuilds things way more complex than needed.\nAt 3AM. Always. Zero frameworks. One file.`,
+  about:()=>`<span style="color:#e8b85b">怠竜 Tearyū</span>\nBSc IT\nNepali · Filipino/Spanish/Chinese\nBuilds things way more complex than needed.\nSleeps properly now. Zero frameworks. One file.`,
   projects:()=>{fxProjects();return`<span style="color:var(--accent)">// Scrolling to projects and highlighting them... //</span>\n<a href="https://the-lazy-dragon.github.io/datamorph/" target="_blank" style="color:var(--accent)" rel="noopener">tearyu-datamorph (Live Converter) ↗</a>\n<a href="https://github.com/The-Lazy-Dragon/datamorph" target="_blank" style="color:var(--accent)" rel="noopener">tearyu-datamorph (GitHub) ↗</a>\n<a href="https://the-lazy-dragon.github.io/NavalStrike/" target="_blank" style="color:var(--accent)" rel="noopener">NavalStrike ↗</a>\n<a href="https://the-lazy-dragon.github.io/lazy-dragons-tictactoe/tictactoe.html" target="_blank" style="color:var(--accent)" rel="noopener">TicTacToe ↗</a>\n<a href="https://github.com/The-Lazy-Dragon/Tearyu-Deadshot-Crosshair" target="_blank" style="color:var(--accent)" rel="noopener">Deadshot Crosshair ↗</a>`},
   ggmu:()=>{fxGgmu();return`<span style="color:#ff0000;font-size:1.1em">⚽ GLORY GLORY MAN UNITED ⚽</span>\nNo oil money. We are Manchester. The real one.\nRooney. Scholes. Giggs. Fergie. CANTONA.\nGGMU forever. No matter what. 🔴`},
   goat:()=>{fxGoat();return`<span style="color:#e8b85b">🐐 THE GOAT DEBATE 🐐</span>\nFootball: Messi. THE GOAT. No argument.\nRonaldo: GOAT of Scoring and Longevity.\nCR7 defied nature itself. Different legend.\nBasketball: MJ. 6-0. Sealed.\nBut LeBron? Generational. Respect.`},
   mlbb:()=>{fxMlbb();return`<span style="color:var(--accent)">// MOBILE LEGENDS STATS //</span>\nMain: 怠竜Taeryū · 1680765500 (18127)\nMythic ⭐52 peak · Roam Main 🛡️ · 1,369 matches\n\nRetired: 龍神 RyŪjin · 1992586716 (19366)\n<span style="color:#e8b85b">Alucard WR: 95.2% 🩸 · 49 matches · Epic rank</span>\nStill angry at MLBB. Will play again tonight.`},
-  sleep:()=>{fxSleep();return`<span style="color:var(--dim)">initiating sleep protocol...</span>\nsleep: false\n# 3AM. Code not done.\n# Dragon does not sleep.\n# (Dragon is very tired though)\n<span style="color:var(--dim)">...sleep rejected.</span>`},
+  sleep:()=>{fxSleep();return`<span style="color:var(--dim)">initiating sleep protocol...</span>\nsleep: true\n# 8 hours. non-negotiable.\n# The dragon loves its bed now.\n# (builds happen in daylight)\n<span style="color:var(--dim)">...sleep accepted. goodnight.</span>`},
   dragon:()=>toggleDragonTheme(),
   konami:()=>{fxKonami();return`<span style="color:#00ff41">MATRIX ${matrixActive?'ACTIVATED ↑↑↓↓←→←→BA':'DEACTIVATED'}</span>`},
   credits:()=>{showCredits();return`<span style="color:var(--accent)">// Rolling credits (65 seconds)... //</span>\nStay until the end for a surprise.\nTip: there's a quiz after. I hate new brainrot.`},
@@ -1229,12 +1248,12 @@ const TERM_CMDS={
 const termInput=document.getElementById('term-input');
 termInput.addEventListener('keydown',e=>{
   if(e.key==='Enter'){
-    const cmd=termInput.value.trim().toLowerCase();termInput.value='';histIdx=-1;
+    const raw=termInput.value.trim();const cmd=raw.toLowerCase();const parts=raw.split(/\s+/);const a=parts.slice(1).join(' ');const key=TERM_CMDS[cmd]?cmd:parts[0].toLowerCase();termInput.value='';histIdx=-1;
     if(cmd)termHistory.unshift(cmd);
     const out=document.getElementById('term-output');
-    out.innerHTML+=`<div style="color:var(--accent)">$ ${cmd}</div>`;
-    if(TERM_CMDS[cmd]){const r=TERM_CMDS[cmd]();if(r!=null)out.innerHTML+=`<div style="margin-bottom:.5rem;white-space:pre-line">${r}</div>`}
-    else if(cmd)out.innerHTML+=`<div style="color:var(--danger);margin-bottom:.5rem">command not found: ${cmd}. try 'help'</div>`;
+    out.innerHTML+=`<div style="color:var(--accent)">$ ${xEsc(cmd)}</div>`;
+    if(TERM_CMDS[key]){xRan(key);const r=TERM_CMDS[key](a);if(r!=null)out.innerHTML+=`<div style="margin-bottom:.5rem;white-space:pre-line">${r}</div>`}
+    else if(cmd)out.innerHTML+=`<div style="color:var(--danger);margin-bottom:.5rem">command not found: ${xEsc(cmd)}. try 'help'</div>`;
     out.scrollTop=out.scrollHeight;
   } else if(e.key==='ArrowUp'){
     e.preventDefault();if(termHistory.length){histIdx=Math.min(histIdx+1,termHistory.length-1);termInput.value=termHistory[histIdx];unlockAch('history')}
@@ -1254,9 +1273,166 @@ function switchTab(idx){document.querySelectorAll('.mlbb-tab').forEach((t,i)=>t.
 
 // scroll lock while any full-screen overlay is open (also blocks arrow/space page scroll during games)
 const LOCKERS=['dragon-overlay','rick-screen','credits-overlay','quiz-overlay'];
-function syncScrollLock(){const open=LOCKERS.some(id=>{const el=document.getElementById(id);return el&&(el.classList.contains('show')||el.classList.contains('active')||el.style.opacity==='1')});document.body.classList.toggle('lock-scroll',open)}
+function syncScrollLock(){const open=LOCKERS.some(id=>{const el=document.getElementById(id);return el&&(el.classList.contains('show')||el.classList.contains('active')||el.style.opacity==='1')});document.body.classList.toggle('lock-scroll',open);const ov=document.getElementById('dragon-overlay');if(ov)ov.inert=ov.style.opacity!=='1'}
 LOCKERS.forEach(id=>{const el=document.getElementById(id);if(el)new MutationObserver(syncScrollLock).observe(el,{attributes:true,attributeFilter:['class','style']})});
 document.addEventListener('keydown',e=>{if(document.body.classList.contains('lock-scroll')&&['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key)&&!(e.target&&e.target.tagName==='INPUT'))e.preventDefault()},true);
+window.addEventListener('blur',()=>{D.keys={};BR.keys={}});
+syncScrollLock();
+
+// ═══════════════════════════════════════════════
+// PASS 4: vault, new games, instant rickroll, more content
+// ═══════════════════════════════════════════════
+(function(){
+const q=id=>document.getElementById(id);
+window.xEsc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const ran=new Set(),HID=new Set(['rickroll','sudo']);
+ACHIEVEMENTS.push(
+ {id:'vault',icon:'鍵',name:'LOCKSMITH',desc:'Find the vault in the terminal'},
+ {id:'lock1',icon:'一',name:'LOCK ONE',desc:'Crack the first lock'},
+ {id:'lock2',icon:'二',name:'LOCK TWO',desc:'Crack the second lock'},
+ {id:'lock3',icon:'三',name:'LOCK THREE',desc:'Crack the third lock'},
+ {id:'cracked',icon:'解',name:'VAULT CRACKED',desc:'Open the vault and take the skill files'},
+ {id:'decoder',icon:'暗',name:'DECODER RING',desc:'Use b64, rot13 or hex in the terminal'},
+ {id:'dl',icon:'得',name:'LOOT',desc:'Download the skill files'},
+ {id:'typer_win',icon:'打',name:'FAST FINGERS',desc:'Beat Code Typer'},
+ {id:'mem_win',icon:'記',name:'GOOD MEMORY',desc:'Beat Kanji Match'},
+ {id:'sleeper',icon:'眠',name:'WELL RESTED',desc:'Run the sleep command'},
+ {id:'ggmu_fan',icon:'赤',name:'FOREVER RED',desc:'Run the ggmu command'},
+ {id:'roam',icon:'盾',name:'ROAM DIFF',desc:'Run the mlbb command'},
+ {id:'fortune',icon:'籤',name:'FORTUNE COOKIE',desc:'Read your fortune'},
+ {id:'allcmds',icon:'全',name:'POWER USER',desc:'Run every listed terminal command'},
+ {id:'logo5',icon:'竜',name:'STOP POKING ME',desc:'Click the logo 5 times'},
+ {id:'tabs',icon:'替',name:'ACCOUNT SWITCHER',desc:'Switch MLBB accounts'},
+ {id:'bottom',icon:'底',name:'ROCK BOTTOM',desc:'Scroll to the very bottom'}
+);
+lines.push('Press ~ and type vault.','Skill files: locked. Good luck.','Agent 007 only runs what a human confirms.','Sleep: enabled.','Roam diff.');
+
+// ---- vault
+const LOCKS=[
+ {c:'U0xFRVA=',s:'b5794f630ad5658c827c0dca0baf8bf9664c4f877c5992b9cc54933fb06793fb',h:'what the dragon loves now. ends with ='},
+ {c:'QENTBA',s:'bebb1eafcb93b17ab9155a8dcf0aa19b810b8ea1482d1426aa413ca25597d161',h:'the name on the door. 13 is lucky'},
+ {c:'4b4f4e414d49',s:'95b5bd77eb9d0ac4f53e0a73fdaea6ce30de481d7dbb413c81e2807ef810173a',h:'the code. only 0-9 and a-f'}];
+const sha=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(x=>x.toString(16).padStart(2,'0')).join('');
+const ok=(i,w)=>sha('lock'+(i+1)+':'+w).then(x=>x===LOCKS[i].s);
+let ANS=[null,null,null];
+const isOpen=()=>ANS.every(Boolean);
+const DL='<a href="#" data-getskills style="color:var(--accent)">decrypt &amp; download Tearyu-skill-files.zip (27 MB)</a>';
+function applyVault(){const k=q('skills-links'),c=q('card-skills');if(!k||!isOpen())return;
+ k.innerHTML='<a class="proj-link clickable" href="#" data-getskills>Decrypt &amp; download (27 MB)</a>';c.classList.remove('locked-card');q('skills-ver').textContent='11 Claude skills · Unlocked';attachClickables()}
+try{const s=JSON.parse(localStorage.getItem('xv')||'[]');if(Array.isArray(s)&&s.length===3)s.forEach((w,i)=>{if(typeof w==='string')ok(i,w).then(g=>{if(g){ANS[i]=w;applyVault()}})})}catch(e){}
+const T0=TERM_CMDS;
+T0.vault=()=>{const st=i=>ANS[i]?'[x]':'[ ]';
+ if(isOpen())return'// VAULT OPEN //\nall 3 locks cracked. the zip is AES-256 encrypted and your three answers are the key:\n'+DL;
+ return'// VAULT // 3 locks guard skills.zip\n'+LOCKS.map((l,i)=>`${st(i)} LOCK ${i+1}  ${ANS[i]?'(cracked)':l.c}\n      hint: ${l.h}`).join('\n')+'\n\ntools: b64 <text> | rot13 <text> | hex <text>\nanswer: crack <word>\nthere is a second vault. try: night'};
+T0.crack=a=>{if(!a)return'usage: crack <word>';const w=a.trim().toLowerCase();
+ Promise.all(LOCKS.map((l,i)=>ANS[i]?false:ok(i,w))).then(r=>{const i=r.findIndex(Boolean);
+  if(i<0){say(ANS.includes(w)?'already cracked.':'wrong. the lock does not budge.');return}
+  ANS[i]=w;try{localStorage.setItem('xv',JSON.stringify(ANS))}catch(e){}unlockAch('lock'+(i+1));spawnBurst(innerWidth/2,innerHeight/2,['#00fff7','#e8b85b']);
+  if(isOpen()){unlockAch('cracked');applyVault();say('<span style="color:#e8b85b">ALL LOCKS OPEN.</span>\nthe zip is encrypted with your three answers. take it:\n'+DL)}else say(`lock ${i+1} cracked. ${ANS.filter(Boolean).length}/3`)});
+ return'checking...'};
+T0.b64=a=>{if(!a)return'usage: b64 <text>';try{return xEsc(atob(a.trim()))}catch(e){return'not valid base64'}};
+T0.rot13=a=>a?xEsc(a.replace(/[a-z]/gi,c=>{const b=c<='Z'?65:97;return String.fromCharCode((c.charCodeAt(0)-b+13)%26+b)})):'usage: rot13 <text>';
+T0.hex=a=>{const h=(a||'').replace(/\s|0x/g,'');return /^([0-9a-f]{2})+$/i.test(h)?xEsc(h.match(/../g).map(x=>String.fromCharCode(parseInt(x,16))).join('')):'usage: hex <hex digits>'};
+
+// ---- more terminal content
+const FORTUNES=['roam diff.','test it, then let someone try to break it.','git revert is not a personality, but it saves lives.','one file is enough.','the bug is in the code you trust the most.','sleep is a feature, not a bug.','back up before you update.','the match goes on. GGMU.'];
+T0.fortune=()=>FORTUNES[Math.floor(Math.random()*FORTUNES.length)];
+T0.ls=()=>'projects/  bots/  vault.enc  night.enc  skills.zip'+(isOpen()?'':' (locked)')+'  sleep.sh  README.md';
+T0.whoami=()=>'怠竜 Tearyū. builds Discord bots, breaks them on purpose, ships them with tests. sleeps now.';
+T0.bots=()=>'Nelly Smokes\n宴の給仕 (Attendant of the Dragon Banquet)\nRyugu-Bot\nIdle RPG\nMaid Cafe\nAgent 007 (the big one)';
+T0.agent=()=>'<span style="color:#e8b85b">Agent 007</span>\nDiscord moderation in plain language. An LLM proposes one structured action,\nplain code validates it, and nothing runs until a human confirms.\nLocal order and mood models, plus an eval harness.';
+T0.skills=()=>'11 skill files, '+(isOpen()?'unlocked.':'locked. try: vault')+'\nappsec-allinone, bughunter, desktop-security, discord-bot-building,\nhumanizer, mobile-security, modport, roblox-clothing-forge,\nwebapp-security, yapper-art-studio, yapper-bot-building';
+T0.contact=()=>'email:   seishihiro.ibarashi@gmail.com\ndiscord: slept.dae\ngithub:  The-Lazy-Dragon';
+T0.neofetch=()=>'tearyu@lazyd\n-----------\nShell: node\nLangs: JS, C#, C++, C, Python\nData:  SQLite\nQA:    Claude, DeepSeek\nRoam:  diff\nSleep: enabled';
+T0.date=()=>new Date().toString();
+T0.exit=()=>{closeTerm();return null};
+T0.rickroll=()=>{setTimeout(showRick,50);return null};
+T0.sudo=a=>/^rickroll$/i.test((a||'').trim())?(setTimeout(showRick,50),'sudo: password accepted.'):'sudo: you are not in the sudoers file. this incident will be reported.';
+T0.help=()=>{const out=q('term-output');Object.keys(T0).filter(c=>!HID.has(c)).forEach((c,i)=>setTimeout(()=>{out.innerHTML+=`<div style="color:var(--accent);padding-left:1rem">→ ${c}</div>`;out.scrollTop=out.scrollHeight},i*45));return null};
+const MAP={vault:'vault',sleep:'sleeper',ggmu:'ggmu_fan',mlbb:'roam',fortune:'fortune',b64:'decoder',rot13:'decoder',hex:'decoder'};
+window.xRan=k=>{ran.add(k);if(MAP[k])unlockAch(MAP[k]);if(Object.keys(T0).filter(c=>!HID.has(c)).every(c=>ran.has(c)))unlockAch('allcmds')};
+
+// ---- sudden, in-page rickroll
+let rt;
+showRick=function(){unlockAch('rick');q('rick-screen').classList.add('show');
+ ['rick-count','rick-msg','rick-redirect-msg'].forEach(id=>q(id).style.display='none');
+ q('rick-title').innerHTML='NEVER GONNA GIVE YOU UP<br><span style="font-family:\'Share Tech Mono\';font-size:.72rem;letter-spacing:2px">// you thought it was a prize //</span>';
+ const f=q('rick-frame'),b=q('rick-prize-btn'),c=q('rick-close');
+ f.style.display='block';f.src='https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1&rel=0&playsinline=1';
+ b.style.display='none';c.style.display='none';clearTimeout(rt);
+ rt=setTimeout(()=>{c.style.display='block';b.textContent='video blocked? watch on YouTube';b.style.cssText='display:inline-block;font-size:.7rem;letter-spacing:2px;color:var(--dim);text-decoration:underline;background:none;box-shadow:none;animation:none;padding:0;border:none';attachClickables()},4000)};
+
+// ---- new games
+const XG={on:false,raf:0,to:[]};
+function xStop(){XG.on=false;cancelAnimationFrame(XG.raf);XG.to.forEach(clearTimeout);XG.to=[]}
+function lose(m){xStop();q('go-msg').textContent=m;q('game-over-screen').classList.add('show')}
+function xWin(id,t,m){xStop();unlockAch(id);playWin();hideAllScreens();q('lore-text').style.whiteSpace='pre-line';q('lore-text').textContent=t+'\n\n'+m+'\n\nvault intel: open the terminal (~) and type vault.';document.querySelector('#game-lore-screen .gs-btn').textContent='[ BACK ]';q('game-lore-screen').classList.add('show')}
+const WORDS='node sqlite discord dragon async commit rebase roam kanji sleep webhook intent token shard cache merge vault konami mythic alucard json regex semver lint deploy crash patch build ship test'.split(' ');
+const TY={};
+const pick=()=>{let w;do{w=WORDS[Math.floor(Math.random()*WORDS.length)]}while(w===TY.word);return w};
+function typerStart(){xStop();Object.assign(TY,{n:0,goal:12,left:45,typed:'',word:'',bad:0,t:performance.now()});TY.word=pick();XG.on=true;
+ (function loop(now){if(!XG.on||currentGame!=='typer')return;const dt=Math.min((now-TY.t)/1000,.1);TY.t=now;TY.left-=dt;TY.bad=Math.max(0,TY.bad-dt);
+  if(TY.left<=0){lose(`typed ${TY.n}/${TY.goal}. the keyboard is not the enemy.`);return}
+  GX.fillStyle='#060e06';GX.fillRect(0,0,GW,GH);GX.textBaseline='alphabetic';
+  GX.fillStyle='#00fff7';GX.font='bold 13px Orbitron,monospace';GX.textAlign='left';GX.fillText(`WORDS ${TY.n} / ${TY.goal}`,10,22);GX.textAlign='right';GX.fillText(Math.ceil(TY.left)+'s',GW-10,22);
+  GX.fillStyle='#1a3a1a';GX.fillRect(10,28,GW-20,5);GX.fillStyle=TY.left>15?'#00ff41':'#ff153f';GX.fillRect(10,28,(GW-20)*TY.left/45,5);
+  GX.font='bold 34px Share Tech Mono,monospace';GX.textAlign='left';const w=GX.measureText(TY.word).width,x0=(GW-w)/2;
+  GX.fillStyle=TY.bad>0?'#ff153f':'#3a486a';GX.fillText(TY.word,x0,GH/2);GX.fillStyle='#00fff7';GX.fillText(TY.typed,x0,GH/2);
+  GX.fillStyle='#7a9ab0';GX.font='11px Share Tech Mono,monospace';GX.textAlign='center';GX.fillText('type the word. wrong keys do nothing.',GW/2,GH-24);
+  XG.raf=requestAnimationFrame(loop)})(performance.now())}
+document.addEventListener('keydown',e=>{if(currentGame!=='typer'||!XG.on||e.ctrlKey||e.metaKey||e.altKey||e.key.length!==1)return;
+ const c=e.key.toLowerCase();if(TY.word[TY.typed.length]===c){TY.typed+=c;if(TY.typed===TY.word){TY.n++;playHover();if(TY.n>=TY.goal){xWin('typer_win','CODE TYPER CLEARED','12 words, no mistakes allowed.');return}TY.typed='';TY.word=pick()}}else TY.bad=.25},true);
+const K8=['竜','怠','龍','宴','煙','茶','鍵','諜'],M={};
+function memStart(){xStop();Object.assign(M,{d:[...K8,...K8].sort(()=>Math.random()-.5),up:new Set(),done:new Set(),moves:0,lock:false,max:24});XG.on=true;mDraw()}
+function mDraw(){GX.fillStyle='#060e06';GX.fillRect(0,0,GW,GH);GX.textBaseline='middle';
+ GX.fillStyle='#00fff7';GX.font='bold 13px Orbitron,monospace';GX.textAlign='left';GX.fillText(`MOVES ${M.moves} / ${M.max}`,10,22);GX.textAlign='right';GX.fillText(`PAIRS ${M.done.size/2} / 8`,GW-10,22);
+ GX.textAlign='center';M.d.forEach((k,i)=>{const x=10+(i%4)*80,y=70+Math.floor(i/4)*80,on=M.up.has(i)||M.done.has(i);
+  GX.strokeStyle=M.done.has(i)?'#00ff41':on?'#00fff7':'#3a486a';GX.lineWidth=2;GX.strokeRect(x+4,y+4,72,72);
+  GX.fillStyle=on?'#c8e6f0':'#3a486a';GX.font=on?'38px serif':'22px Share Tech Mono,monospace';GX.fillText(on?k:'?',x+40,y+42)});GX.textBaseline='alphabetic'}
+GC.addEventListener('pointerdown',e=>{if(currentGame!=='memory'||!XG.on||M.lock)return;
+ const r=GC.getBoundingClientRect(),x=(e.clientX-r.left)*GW/r.width,y=(e.clientY-r.top)*GH/r.height,c=Math.floor((x-10)/80),w=Math.floor((y-70)/80);
+ if(c<0||c>3||w<0||w>3)return;const i=w*4+c;if(M.up.has(i)||M.done.has(i))return;M.up.add(i);
+ if(M.up.size===2){M.moves++;const[a,b]=[...M.up];
+  if(M.d[a]===M.d[b]){M.done.add(a);M.done.add(b);M.up.clear();playHover();mDraw();if(M.done.size===16)xWin('mem_win','KANJI MATCH CLEARED','8 pairs in '+M.moves+' moves.');return}
+  M.lock=true;mDraw();XG.to.push(setTimeout(()=>{M.up.clear();M.lock=false;if(M.moves>=M.max){lose('out of moves. the kanji are laughing.');return}mDraw()},650));return}
+ mDraw()});
+const _sel=selectGame,_res=restartCurrent,_show=showSelectScreen,_close=closeGame,_pw=proceedToWin,NEW={typer:'TYPE 12 WORDS · 45s · KEYBOARD',memory:'MATCH 8 PAIRS · 24 MOVES · CLICK'};
+const lbl=t=>{document.querySelector('#game-lore-screen .gs-btn').textContent=t};
+selectGame=function(t){xStop();if(NEW[t]){hideAllScreens();currentGame=t;q('game-sub').textContent=NEW[t];t==='typer'?typerStart():memStart()}else{lbl('[ CLAIM PRIZE → ]');_sel(t)}};
+restartCurrent=function(){if(NEW[currentGame]){hideAllScreens();selectGame(currentGame)}else _res()};
+showSelectScreen=function(){xStop();_show()};closeGame=function(){xStop();_close()};
+proceedToWin=function(){if(NEW[currentGame]){hideAllScreens();showSelectScreen()}else _pw()};
+
+// ---- small achievement hooks
+let lc=0;document.querySelector('.nav-logo').addEventListener('click',()=>{if(++lc===5)unlockAch('logo5')});
+const _st=switchTab;switchTab=function(i){_st(i);unlockAch('tabs')};
+addEventListener('scroll',()=>{if(innerHeight+scrollY>=document.body.scrollHeight-6)unlockAch('bottom')},{passive:true});
+document.addEventListener('click',e=>{if(e.target.closest('[data-skilldl]'))unlockAch('dl')});
+
+// ---- night vault: second, crackable vault (same format as lock.py: PBKDF2-SHA256 + AES-256-GCM), decrypted in the browser
+const NV="TkZMSzEAAAAQC8zl4z3yivbDFeiaO3VCMwwYRK9kZEyFhkXX4CEACSfAUbndErZBgRRwxGrStu/eT2svNmtqcQjf0+Leqxr4/mPICAMFB1WZ6frfiKpn3pM/WFUNq+gHNU/4PcR5mJgb3J6x4Zk2adiN/9wete2tURsvauK5B+ErrHJK1Lo5MhccmFEm58/gg0PW4VhHU9/UWxZW6lyKL4maYSXncJbMoeOI2kz0kzrkM4CgjiUdDA4mieJ07XvYTzdbK/r6X9oYqjg/UV2AlnPJkbWalt16QeoRPKjqIOEotiPeJ4HWlTYBMPDUlJspjtQMt9aHtRkcXIWYA1u7mhQFR6PufPKjd0QAxEUDH57BiFeHl4mCvaWxYWxwgkzoDYj8gwABAIjFvVTFerwZ1R0UGUBWQ8S/HkOxzBz1KLXGGRLCibYI/6KmY71S+C72DzyrxLiiFfrKv8CFl7v/zx4vWOazYRvogfJf0AFHRpKizXrA4CTIaB9XidDejYKNm2/zS9qP6nclehzmf7QgBs8mZ3nf2hVfg5hFcEMMF6Hr/Qe2cpdC8Re/AJpKRv3hGv2Y3xSsD7BrABSOaXnZUYOzRZh2n/Ix+HHXsSRvHHjhyB1UL6uoDYOriv38IS2xMZHWMozjwoC9j//HGm//3qnbGLtnEm5fcBINpXEEfcWSz5FpqC9hmCK4441RVo8WMoDOr5VfKE3riZ668LLAIJuUKhlkyc5L0EncECIs1k3sRPijSRw05cC7x8lIDLG8ka9qE6PYiBxdOYEX0Q==";
+let NVP=null;
+async function dec(d,pw){const M=d.slice(0,8);let o=8;const sl=d[o++],salt=d.slice(o,o+sl);o+=sl;const nl=d[o++],nonce=d.slice(o,o+nl);o+=nl;const it=((d[o]<<24)|(d[o+1]<<16)|(d[o+2]<<8)|d[o+3])>>>0;o+=4;
+ const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+ const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:it},km,{name:'AES-GCM',length:256},false,['decrypt']);
+ return crypto.subtle.decrypt({name:'AES-GCM',iv:nonce,additionalData:M},key,d.slice(o))}
+const nvDecrypt=pw=>dec(Uint8Array.from(atob(NV),c=>c.charCodeAt(0)),pw).then(b=>JSON.parse(new TextDecoder().decode(b)));
+async function getSkills(){if(!isOpen())return;toast('..','decrypting 27 MB, hang on','dl_start');
+ try{const bufs=[];for(const n of [1,2,3]){const r=await fetch('Tearyu-skill-files.part'+n);if(!r.ok)throw 0;bufs.push(new Uint8Array(await r.arrayBuffer()))}
+  const all=new Uint8Array(bufs.reduce((s,x)=>s+x.length,0));let o=0;bufs.forEach(x=>{all.set(x,o);o+=x.length});const pt=await dec(all,ANS.join('+'));
+  const u=URL.createObjectURL(new Blob([pt],{type:'application/zip'})),l=document.createElement('a');l.href=u;l.download='Tearyu-skill-files.zip';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),8000);
+  unlockAch('dl');toast('OK','skill files decrypted','dl_ok')}catch(e){toast('!','could not decrypt. are Tearyu-skill-files.part1-3 next to index.html?','dl_err')}}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-getskills]');if(t){e.preventDefault();getSkills()}});
+const say=h=>{const out=q('term-output');out.innerHTML+=`<div style="margin-bottom:.5rem;white-space:pre-line">${h}</div>`;out.scrollTop=out.scrollHeight};
+ACHIEVEMENTS.push({id:'night_found',icon:'夜',name:'AFTER DARK',desc:'Find the night vault'},{id:'night_cracked',icon:'月',name:'MOONLIT',desc:'Decrypt the night vault'});
+MAP.night='night_found';
+T0.decrypt=a=>{if(!a)return'usage: decrypt <password>';nvDecrypt(a.trim()).then(p=>{NVP=p;try{localStorage.setItem('xnp',a.trim())}catch(e){}unlockAch('night_cracked');spawnBurst(innerWidth/2,innerHeight/2,['#c8b6ff','#ff6b9a']);say('<span style="color:#c8b6ff">'+xEsc(p.title)+'</span>\n'+xEsc(p.msg))}).catch(()=>say('decryption failed. the GCM tag check is the only check: there is no hash to crack, only the password.'));return'deriving key (600000 rounds)...'};
+T0.night=()=>{if(!NVP)return'night.enc: PBKDF2-SHA256, 600000 rounds, AES-256-GCM. 589 bytes of nothing you can read.\npassword: the three vault answers, in order, joined by hyphens.\ncrack it: decrypt <password>';
+ const on=document.body.classList.toggle('night');Object.entries(NVP.theme).forEach(([k,v])=>on?document.body.style.setProperty(k,v):document.body.style.removeProperty(k));return on?'night mode on. goodnight.':'night mode off.'};
+try{const sp=localStorage.getItem('xnp');if(sp)nvDecrypt(sp).then(p=>{NVP=p}).catch(()=>{})}catch(e){}
+
+window.xDbg={TY,M};
+})();
 </script>
 </body>
 </html>
