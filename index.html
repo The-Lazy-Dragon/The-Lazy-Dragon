@@ -38,21 +38,21 @@ body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradi
 #zzz-container{position:fixed;inset:0;pointer-events:none;z-index:8997;display:none}
 
 /* ── KONAMI BANNER ── */
-#konami-banner{position:fixed;top:0;left:0;right:0;height:0;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:.7rem;letter-spacing:3px;color:var(--accent);background:rgba(0,0,0,.9);border-bottom:0 solid var(--accent);z-index:9997;transition:height .4s,border-bottom-width .4s;white-space:nowrap}
+#konami-banner{position:fixed;top:0;left:0;right:0;height:0;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:clamp(.45rem,1.9vw,.7rem);letter-spacing:clamp(1px,.4vw,3px);color:var(--accent);background:rgba(0,0,0,.9);border-bottom:0 solid var(--accent);z-index:9997;transition:height .4s,border-bottom-width .4s;white-space:nowrap}
 #konami-banner.active{height:36px;border-bottom-width:1px}
-nav{position:fixed;left:0;right:0;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1rem 3rem;background:linear-gradient(to bottom,var(--bg) 60%,transparent);border-bottom:1px solid #ffffff08;transition:top .4s,background .5s}
+nav{position:fixed;left:0;right:0;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1rem 3rem;background:var(--bg);border-bottom:1px solid var(--mid);transition:top .4s,background .5s}
 nav.banner-open{top:36px}
 
 /* ── RAIN TOGGLE ── */
-#rain-toggle{position:fixed;top:1rem;left:1rem;z-index:9998;flex-direction:column;display:none;opacity:0;transition:opacity .4s}
+#rain-toggle{position:fixed;top:6.5rem;left:1rem;z-index:9998;flex-direction:column;display:none;opacity:0;transition:opacity .4s}
 #rain-toggle.visible{display:flex;opacity:1}
 .rtbtn{font-family:'Share Tech Mono',monospace;font-size:.6rem;letter-spacing:2px;text-transform:uppercase;padding:.3rem .7rem;cursor:none;background:transparent;border:1px solid var(--accent);color:var(--dim);transition:all .2s}
 .rtbtn:first-child{border-bottom:none}.rtbtn.active{background:var(--accent);color:var(--bg)}
 
 /* ── ACHIEVEMENT BTN ── */
-#ach-btn{position:fixed;top:1rem;right:1rem;z-index:9998;font-size:1.2rem;border:1px solid var(--accent);background:transparent;padding:.3rem .5rem;cursor:none;display:none;color:var(--accent);transition:all .2s}
+#ach-btn{position:fixed;top:6.5rem;right:1rem;z-index:9998;font-size:1.2rem;border:1px solid var(--accent);background:transparent;padding:.3rem .5rem;cursor:none;display:none;color:var(--accent);transition:all .2s}
 #ach-btn:hover{background:var(--accent);color:var(--bg)}
-#ach-modal{position:fixed;top:3.5rem;right:1rem;z-index:9998;background:var(--panel2);border:1px solid var(--accent);min-width:240px;display:none;max-height:70vh;overflow-y:auto}
+#ach-modal{position:fixed;top:9.7rem;right:1rem;z-index:9998;background:var(--panel2);border:1px solid var(--accent);min-width:240px;display:none;max-height:70vh;overflow-y:auto}
 #ach-modal.show{display:block}
 .ach-header{padding:.6rem 1rem;border-bottom:1px solid var(--mid);font-size:.65rem;letter-spacing:3px;color:var(--accent)}
 .ach-item{padding:.5rem 1rem;font-size:.7rem;border-bottom:1px solid #ffffff06;display:flex;gap:.6rem;align-items:flex-start}
@@ -64,7 +64,7 @@ body.konami{--accent:#00ff41;--glow:0 0 10px #00ff41,0 0 30px #00ff4160;--text:#
 body.dragon-mode{--accent:#ff153f;--glow:0 0 10px #ff153f,0 0 30px #ff153f60;--text:#ffb0b0;--dim:#aa5555;--mid:#4a1a1a;--panel:#1a0505;--panel2:#0f0303;--bg:#080000;--danger:#ff6030}
 
 /* ── NAV ── */
-.nav-logo{font-family:'Orbitron',sans-serif;font-size:.9rem;font-weight:700;color:var(--accent);text-shadow:var(--glow);text-decoration:none;letter-spacing:2px}
+.nav-logo{font-family:'Orbitron',sans-serif;font-size:.9rem;font-weight:700;color:var(--accent);text-decoration:none;letter-spacing:2px}
 .nav-links{display:flex;gap:2rem;list-style:none}
 .nav-links a{color:var(--dim);text-decoration:none;font-size:.75rem;letter-spacing:2px;text-transform:uppercase;transition:color .2s;position:relative}
 .nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--accent);transition:width .3s}
@@ -77,7 +77,7 @@ section{padding:6rem 3rem;max-width:1100px;margin:0 auto}
 .hero-bg-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,255,247,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,255,247,.03) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 30%,transparent 100%)}
 .hero-tag{font-size:.7rem;letter-spacing:4px;color:var(--accent);text-transform:uppercase;margin-bottom:1.5rem;opacity:0;animation:fadeUp .6s .3s forwards}
 .hero-name{font-family:'Orbitron',sans-serif;font-size:clamp(2rem,8vw,7rem);font-weight:900;line-height:.95;color:var(--text);margin-bottom:.5rem;opacity:0;animation:fadeUp .6s .5s forwards}
-.hero-name .kanji{display:block;font-size:clamp(1rem,4vw,3.5rem);color:var(--accent);text-shadow:var(--glow);letter-spacing:6px;margin-bottom:.3rem}
+.hero-name .kanji{display:block;font-size:clamp(1rem,4vw,3.5rem);color:var(--accent);letter-spacing:6px;margin-bottom:.3rem}
 .glitch{position:relative;display:inline-block}
 .glitch::before,.glitch::after{content:attr(data-text);position:absolute;top:0;left:0;width:100%;height:100%;opacity:0}
 .glitch:hover::before{animation:glitch1 .3s steps(2) forwards;color:var(--danger);clip-path:polygon(0 20%,100% 20%,100% 40%,0 40%);opacity:1}
@@ -92,12 +92,12 @@ section{padding:6rem 3rem;max-width:1100px;margin:0 auto}
 .btn:hover{color:var(--bg)}.btn:hover::before{transform:translateX(0)}
 .btn.danger{border-color:var(--danger);color:var(--danger)}.btn.danger::before{background:var(--danger)}.btn.danger:hover{color:#fff}
 .hero-scroll{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.5rem;color:var(--dim);font-size:.65rem;letter-spacing:3px;opacity:0;animation:fadeUp .6s 1.5s forwards}
-.scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,var(--accent),transparent);animation:scrollPulse 2s infinite}
+.scroll-line{width:1px;height:40px;background:var(--accent);animation:scrollPulse 2s infinite}
 
 /* ── FEATURED PROJECT CARD ── */
-.featured-card{border-color:var(--accent)!important;background:linear-gradient(135deg,var(--panel) 0%,rgba(0,255,247,.04) 100%);position:relative;overflow:hidden}
-.featured-card::before{content:'★ FEATURED';position:absolute;top:.6rem;right:.8rem;font-size:.55rem;letter-spacing:3px;color:var(--accent);opacity:.7}
-.featured-card::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent)}
+.featured-card{border-color:var(--accent)!important;background:var(--panel);position:relative;overflow:hidden}
+.featured-card::before{content:'FEATURED';position:absolute;top:.6rem;right:.8rem;font-size:.55rem;letter-spacing:3px;color:var(--accent);opacity:.7}
+.featured-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--accent)}
 
 #secret-orb{position:fixed;bottom:2rem;right:2rem;z-index:500;width:52px;height:52px;border-radius:50%;border:1px solid var(--accent);background:transparent;cursor:none;transition:all .3s;display:flex;align-items:center;justify-content:center;animation:orbPulse 3s infinite}
 #secret-orb:hover{background:#00fff720;box-shadow:var(--glow);transform:scale(1.15)}
@@ -187,7 +187,7 @@ section{padding:6rem 3rem;max-width:1100px;margin:0 auto}
 #quiz-close:hover{border-color:var(--accent);color:var(--accent)}
 
 /* ── TERMINAL ── */
-#dev-terminal{position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);width:min(600px,calc(100vw - 2rem));background:#060e06;border:1px solid var(--accent);z-index:9995;display:none;flex-direction:column;box-shadow:0 0 30px #00fff720;max-height:60vh}
+#dev-terminal{position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);width:min(600px,calc(100vw - 2rem));background:#060e06;border:1px solid var(--accent);z-index:9995;display:none;flex-direction:column;box-shadow:6px 6px 0 var(--mid);max-height:60vh}
 #dev-terminal.show{display:flex}
 #term-bar{background:#0a1a0a;padding:.5rem 1rem;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--mid);font-size:.65rem;color:var(--accent);letter-spacing:2px;flex-shrink:0}
 #term-output{padding:.8rem 1rem;font-size:.72rem;line-height:1.8;color:#b5e853;overflow-y:auto;min-height:60px;flex:1}
@@ -204,7 +204,7 @@ section{padding:6rem 3rem;max-width:1100px;margin:0 auto}
 .section-header{display:flex;align-items:center;gap:1rem;margin-bottom:3rem}
 .section-num{font-size:.7rem;color:var(--accent);letter-spacing:2px}
 .section-title{font-family:'Orbitron',sans-serif;font-size:clamp(1.1rem,3vw,2rem);font-weight:700;color:var(--text);letter-spacing:3px;text-transform:uppercase}
-.section-line{flex:1;height:1px;background:linear-gradient(to right,var(--mid),transparent)}
+.section-line{flex:1;height:1px;background:var(--mid)}
 
 /* ── TERMINAL BLOCK ── */
 .terminal{background:var(--panel2);border:1px solid var(--mid);border-radius:4px;overflow:hidden}
@@ -220,9 +220,9 @@ section{padding:6rem 3rem;max-width:1100px;margin:0 auto}
 .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
 .project-card{background:var(--panel2);border:1px solid var(--mid);padding:1.8rem;position:relative;overflow:hidden;transition:border-color .3s,transform .3s}
 .project-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--accent);transform:scaleY(0);transform-origin:top;transition:transform .3s}
-.project-card:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:0 8px 30px #00fff715}
+.project-card:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:4px 4px 0 var(--mid)}
 .project-card:hover::before{transform:scaleY(1)}
-.project-card.red-accent::before{background:var(--danger)}.project-card.red-accent:hover{border-color:var(--danger);box-shadow:0 8px 30px #ff153f15}
+.project-card.red-accent::before{background:var(--danger)}.project-card.red-accent:hover{border-color:var(--danger);box-shadow:4px 4px 0 #712637}
 .project-card.glow-highlight{border-color:var(--accent)!important;box-shadow:0 0 20px var(--accent)!important;transition:none!important}
 .project-icon{font-size:1.8rem;margin-bottom:1rem}
 .project-name{font-family:'Orbitron',sans-serif;font-size:1rem;font-weight:700;color:var(--text);margin-bottom:.3rem;letter-spacing:1px}
@@ -271,7 +271,7 @@ section{padding:6rem 3rem;max-width:1100px;margin:0 auto}
 
 /* ── FOOTER ── */
 footer{border-top:1px solid var(--mid);padding:3rem;text-align:center;font-size:.72rem;color:var(--dim);line-height:2}
-footer .footer-logo{font-family:'Orbitron',sans-serif;font-size:.9rem;color:var(--accent);text-shadow:var(--glow);letter-spacing:3px;display:block;margin-bottom:.5rem}
+footer .footer-logo{font-family:'Orbitron',sans-serif;font-size:.9rem;color:var(--accent);letter-spacing:3px;display:block;margin-bottom:.5rem}
 footer a{color:var(--accent);text-decoration:none}
 footer a:hover{text-decoration:underline}
 
@@ -286,6 +286,11 @@ footer a:hover{text-decoration:underline}
 @media(max-width:520px){.projects-grid,.socials-grid,.gaming-grid,.stack-grid,.quiz-options{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+body.lock-scroll{overflow:hidden}html:has(body.lock-scroll){overflow:hidden}
+#dragon-overlay,#quiz-overlay,#credits-overlay,#rick-screen{overscroll-behavior:contain}
+#ach-btn{font-family:'Share Tech Mono',monospace;font-size:.7rem;letter-spacing:2px}
+.project-icon{font-family:'Orbitron','Noto Sans JP',sans-serif;font-size:1.6rem;line-height:1;color:var(--accent);margin-bottom:1rem}
+.social-icon,.game-icon{font-family:'Orbitron',sans-serif;font-size:.65rem;letter-spacing:1px;color:var(--accent);border:1px solid var(--mid);min-width:2.4rem;height:2.4rem;display:flex;align-items:center;justify-content:center}
 </style>
 </head>
 <body>
@@ -303,7 +308,7 @@ footer a:hover{text-decoration:underline}
   <button class="rtbtn active clickable" id="btn-bin" onclick="setRainMode('binary')">01 Binary</button>
   <button class="rtbtn clickable" id="btn-jap" onclick="setRainMode('japanese')">カナ Katakana</button>
 </div>
-<button id="ach-btn" class="clickable" onclick="toggleAchPanel()">🏆</button>
+<button id="ach-btn" class="clickable" onclick="toggleAchPanel()">ACH</button>
 <div id="ach-modal"><div class="ach-header">// ACHIEVEMENTS //</div><div id="ach-list"></div></div>
 
 <!-- ORB -->
@@ -313,7 +318,7 @@ footer a:hover{text-decoration:underline}
 
 <!-- GAME OVERLAY -->
 <div id="dragon-overlay">
-  <div id="game-title">⚔ LAZY DRAGON GAUNTLET ⚔</div>
+  <div id="game-title">LAZY DRAGON GAUNTLET</div>
   <div id="game-sub">SURVIVE 10s · 3 LIVES · WASD / D-PAD</div>
   <div class="game-wrap">
     <canvas id="game-canvas" width="340" height="420"></canvas>
@@ -321,9 +326,9 @@ footer a:hover{text-decoration:underline}
       <div class="gs-title" style="color:var(--accent)">CHOOSE<br>YOUR FATE</div>
       <div class="gs-sub">Two games. One pride.<br>D-Pad / swipe on canvas for mobile.</div>
       <div class="gs-btn-row">
-        <button class="gs-btn red clickable" onclick="selectGame('dragon')">⚔ DRAGON<br><span style="font-size:.58rem;opacity:.7">Dodge fireballs · 10s · Easy</span></button>
-        <button class="gs-btn clickable" onclick="selectGame('breakout')" style="border-color:#e8b85b;color:#e8b85b">🧱 BREAKOUT<br><span style="font-size:.58rem;opacity:.7">Break bricks · Medium</span></button>
-        <button class="gs-btn clickable" onclick="selectGame('snake')">🐍 SNAKE<br><span style="font-size:.58rem;opacity:.7">Score 80 to win · Hard</span></button>
+        <button class="gs-btn red clickable" onclick="selectGame('dragon')">DRAGON<br><span style="font-size:.58rem;opacity:.7">Dodge fireballs · 10s · Easy</span></button>
+        <button class="gs-btn clickable" onclick="selectGame('breakout')" style="border-color:#e8b85b;color:#e8b85b">BREAKOUT<br><span style="font-size:.58rem;opacity:.7">Break bricks · Medium</span></button>
+        <button class="gs-btn clickable" onclick="selectGame('snake')">SNAKE<br><span style="font-size:.58rem;opacity:.7">Score 80 to win · Hard</span></button>
       </div>
     </div>
     <div id="game-over-screen" class="game-screen">
@@ -385,7 +390,7 @@ footer a:hover{text-decoration:underline}
     <div class="cr-divider"></div>
     <div class="cr-section"><div class="cr-role">Debugging Assistant</div><div class="cr-name" style="color:var(--dim)">Claude (Anthropic)</div><div class="cr-note">claims 40% of the credit<br>deserves approximately 0%<br>genuinely helpful though.<br>(don't tell it i said that)</div></div>
     <div class="cr-divider"></div>
-    <div class="cr-section"><div class="cr-role">No Thanks Whatsoever To</div><div class="cr-name red">Mobile Legends: Bang Bang</div><div class="cr-note">for professionally worsening my anger issues<br>95.2% Alucard WR and STILL tilted<br>roam diff every single game<br>i need therapy tbh</div></div>
+    <div class="cr-section"><div class="cr-role">No Thanks Whatsoever To</div><div class="cr-name red">Mobile Legends: Bang Bang</div><div class="cr-note">for professionally testing my patience<br>95.2% Alucard WR and STILL tilted<br>roam diff every single game<br>i need a break tbh</div></div>
     <div class="cr-section"><div class="cr-role">No Thanks To</div><div class="cr-name red">Football Manager</div><div class="cr-note">you know what you did<br>the 97th minute goal<br>i will never forgive you</div></div>
     <div class="cr-section"><div class="cr-role">No Thanks To</div><div class="cr-name red">Oil Money Clubs</div><div class="cr-note">you know who you are<br>GGMU</div></div>
     <div class="cr-section"><div class="cr-role">No Thanks To</div><div class="cr-name red">Sleep</div><div class="cr-note">for not happening<br>not even once</div></div>
@@ -481,39 +486,39 @@ footer a:hover{text-decoration:underline}
   <div class="section-header reveal"><span class="section-num">02 //</span><h2 class="section-title">Projects</h2><div class="section-line"></div></div>
   <div class="projects-grid">
     <div class="project-card red-accent reveal" id="card-agent">
-      <div class="project-icon">🕵️</div><div class="project-name">Agent 007</div><div class="project-version">v0.1.0 · Most Ambitious</div>
+      <div class="project-icon">諜</div><div class="project-name">Agent 007</div><div class="project-version">v0.1.0 · Most Ambitious</div>
       <div class="project-desc">Discord moderation agent that takes orders in plain language. An LLM proposes one structured action, plain code validates it and checks permissions, and nothing runs until a human confirms. Has its own locally trained order and mood models plus an eval harness.</div>
       <div class="project-badges"><span class="badge cyan">Node.js</span><span class="badge">discord.js v14</span><span class="badge">SQLite</span><span class="badge red">Human Confirms First</span></div>
     </div>
     <div class="project-card featured-card reveal" id="card-datamorph">
-      <div class="project-icon">🔄</div><div class="project-name">tearyu-datamorph</div><div class="project-version">v1.1.0 · Featured</div>
-      <div class="project-desc">Data format converter with 9 bidirectional formats, 91 passing tests, and three interfaces: a desktop GUI, a CLI, and a live web converter. CSV, JSON, XML, YAML, TOML, TSV, NDJSON, Excel, HTML — all handled. Python + tkinter + PyInstaller.</div>
+      <div class="project-icon">変</div><div class="project-name">tearyu-datamorph</div><div class="project-version">v1.1.0 · Featured</div>
+      <div class="project-desc">Data format converter with 9 bidirectional formats, 91 passing tests, and three interfaces: a desktop GUI, a CLI, and a live web converter. CSV, JSON, XML, YAML, TOML, TSV, NDJSON, Excel, HTML, all handled. Python + tkinter + PyInstaller.</div>
       <div class="project-badges"><span class="badge cyan">Python</span><span class="badge">9 Formats</span><span class="badge red">91 Tests</span><span class="badge">Desktop + CLI + Web</span></div>
       <div class="project-links">
-        <a href="https://the-lazy-dragon.github.io/datamorph/" target="_blank" rel="noopener" class="proj-link clickable">🌐 Live Converter</a>
+        <a href="https://the-lazy-dragon.github.io/datamorph/" target="_blank" rel="noopener" class="proj-link clickable">Live Converter</a>
         <a href="https://github.com/The-Lazy-Dragon/datamorph" target="_blank" rel="noopener" class="proj-link clickable">GitHub ↗</a>
       </div>
     </div>
     <div class="project-card reveal" id="card-naval">
-      <div class="project-icon">⚓</div><div class="project-name">NavalStrike</div><div class="project-version">v1.0.0</div>
+      <div class="project-icon">艦</div><div class="project-name">NavalStrike</div><div class="project-version">v1.0.0</div>
       <div class="project-desc">Battleship. But neon. 25 ship classes, 35 achievements, Konami code, 5 procedural audio themes, hard AI. One <code>.html</code> file.</div>
       <div class="project-badges"><span class="badge cyan">Pure HTML</span><span class="badge">No Framework</span><span class="badge">Web Audio API</span><span class="badge red">35 Achievements</span></div>
       <div class="project-links">
-        <a href="https://the-lazy-dragon.github.io/NavalStrike/" target="_blank" rel="noopener" class="proj-link clickable">▶ Play Live</a>
+        <a href="https://the-lazy-dragon.github.io/NavalStrike/" target="_blank" rel="noopener" class="proj-link clickable">Play Live</a>
         <a href="https://github.com/The-Lazy-Dragon/NavalStrike" target="_blank" rel="noopener" class="proj-link clickable">GitHub ↗</a>
       </div>
     </div>
     <div class="project-card red-accent reveal" id="card-ttt">
-      <div class="project-icon">🎮</div><div class="project-name">TicTacToe</div><div class="project-version">The Neon One</div>
+      <div class="project-icon">遊</div><div class="project-name">TicTacToe</div><div class="project-version">The Neon One</div>
       <div class="project-desc">TicTacToe. But neon. 35 achievements, dev console, Konami code, unbeatable Minimax AI. One <code>.html</code> file.</div>
       <div class="project-badges"><span class="badge cyan">Pure HTML</span><span class="badge">Minimax AI</span><span class="badge red">Dev Console</span></div>
       <div class="project-links">
-        <a href="https://the-lazy-dragon.github.io/lazy-dragons-tictactoe/tictactoe.html" target="_blank" rel="noopener" class="proj-link clickable">▶ Play Live</a>
+        <a href="https://the-lazy-dragon.github.io/lazy-dragons-tictactoe/tictactoe.html" target="_blank" rel="noopener" class="proj-link clickable">Play Live</a>
         <a href="https://github.com/The-Lazy-Dragon/lazy-dragons-tictactoe" target="_blank" rel="noopener" class="proj-link clickable">GitHub ↗</a>
       </div>
     </div>
     <div class="project-card reveal" id="card-cross">
-      <div class="project-icon">🎯</div><div class="project-name">Deadshot Crosshair</div><div class="project-version">v2.1 — The Motion Update</div>
+      <div class="project-icon">的</div><div class="project-name">Deadshot Crosshair</div><div class="project-version">v2.1 · The Motion Update</div>
       <div class="project-desc">Chrome extension for deadshot.io. 15+ shapes, custom images (4 modes), spin + breathe motion, hit markers, 5-slot presets with export codes, psychedelic mode, FPS/HUD. Android APK + iOS Orion support. No Tampermonkey.</div>
       <div class="project-badges"><span class="badge cyan">Chrome Extension</span><span class="badge">Custom Images</span><span class="badge red">Spin + Breathe</span><span class="badge">Presets</span><span class="badge">Android + iOS</span></div>
       <div class="project-links"><a href="https://github.com/The-Lazy-Dragon/Tearyu-Deadshot-Crosshair" target="_blank" rel="noopener" class="proj-link clickable">GitHub ↗</a></div>
@@ -541,15 +546,15 @@ footer a:hover{text-decoration:underline}
   <div class="section-header reveal"><span class="section-num">04 //</span><h2 class="section-title">Gaming IDs</h2><div class="section-line"></div></div>
   <div class="gaming-grid">
     <div class="game-card reveal">
-      <div class="game-header"><div class="game-icon">📱</div><div><div class="game-title">Mobile Legends</div><div class="game-subtitle">Bang Bang · Roam Main</div></div></div>
+      <div class="game-header"><div class="game-icon">ML</div><div><div class="game-title">Mobile Legends</div><div class="game-subtitle">Bang Bang · Roam Main</div></div></div>
       <div class="mlbb-tabs"><button class="mlbb-tab active clickable" onclick="switchTab(0)">怠竜 Taeryū (Main)</button><button class="mlbb-tab clickable" onclick="switchTab(1)">龍神 RyŪjin (Old)</button></div>
       <div class="mlbb-panel active" id="tab0">
         <div class="game-stat"><span class="stat-key">IGN</span><span class="stat-val cyan">怠竜Taeryū</span></div>
         <div class="game-stat"><span class="stat-key">ID</span><span class="stat-val">1680765500 (18127)</span></div>
-        <div class="game-stat"><span class="stat-key">Server</span><span class="stat-val">PH / East 🇵🇭</span></div>
-        <div class="game-stat"><span class="stat-key">Current Rank</span><span class="stat-val gold">Mythic ⭐50</span></div>
-        <div class="game-stat"><span class="stat-key">Peak</span><span class="stat-val gold">Mythic ⭐52</span></div>
-        <div class="game-stat"><span class="stat-key">Role</span><span class="stat-val cyan">Roam Main 🛡️</span></div>
+        <div class="game-stat"><span class="stat-key">Server</span><span class="stat-val">PH / East</span></div>
+        <div class="game-stat"><span class="stat-key">Current Rank</span><span class="stat-val gold">Mythic ★50</span></div>
+        <div class="game-stat"><span class="stat-key">Peak</span><span class="stat-val gold">Mythic ★52</span></div>
+        <div class="game-stat"><span class="stat-key">Role</span><span class="stat-val cyan">Roam Main</span></div>
         <div class="game-stat"><span class="stat-key">Matches</span><span class="stat-val">1,369</span></div>
       </div>
       <div class="mlbb-panel" id="tab1">
@@ -558,17 +563,17 @@ footer a:hover{text-decoration:underline}
         <div class="game-stat"><span class="stat-key">Server</span><span class="stat-val">East</span></div>
         <div class="game-stat"><span class="stat-key">Rank</span><span class="stat-val">Epic</span></div>
         <div class="game-stat"><span class="stat-key">Status</span><span class="stat-val red">Retired</span></div>
-        <div class="game-stat"><span class="stat-key">Legacy</span><span class="stat-val gold">Alucard · 95.2% WR 🩸</span></div>
+        <div class="game-stat"><span class="stat-key">Legacy</span><span class="stat-val gold">Alucard · 95.2% WR</span></div>
       </div>
     </div>
     <div style="display:flex;flex-direction:column;gap:1rem">
       <div class="game-card reveal">
-        <div class="game-header"><div class="game-icon">⚔️</div><div><div class="game-title">Clash Royale</div><div class="game-subtitle">Supercell ID</div></div></div>
+        <div class="game-header"><div class="game-icon">CR</div><div><div class="game-title">Clash Royale</div><div class="game-subtitle">Supercell ID</div></div></div>
         <div class="game-stat"><span class="stat-key">Supercell ID</span><span class="stat-val cyan">RedDragonZx</span></div>
         <div class="game-stat"><span class="stat-key">Clan</span><span class="stat-val">TheLazyDragon</span></div>
       </div>
       <div class="game-card reveal">
-        <div class="game-header"><div class="game-icon">🎮</div><div><div class="game-title">Also Playing</div><div class="game-subtitle">When not coding at 3AM</div></div></div>
+        <div class="game-header"><div class="game-icon">PC</div><div><div class="game-title">Also Playing</div><div class="game-subtitle">When not coding at 3AM</div></div></div>
         <div class="game-stat"><span class="stat-key">PC</span><span class="stat-val">Rimworld · Project Zomboid · Kenshi</span></div>
         <div class="game-stat"><span class="stat-key">PC</span><span class="stat-val">Necesse · HoopLand</span></div>
         <div class="game-stat"><span class="stat-key">Mobile</span><span class="stat-val">MLBB · HoopLand</span></div>
@@ -581,10 +586,10 @@ footer a:hover{text-decoration:underline}
 <section id="contact">
   <div class="section-header reveal"><span class="section-num">05 //</span><h2 class="section-title">Find Me</h2><div class="section-line"></div></div>
   <div class="socials-grid reveal">
-    <a href="https://github.com/The-Lazy-Dragon" target="_blank" rel="noopener" class="social-card clickable"><div class="social-icon">🐙</div><div><div class="social-label">GitHub</div><div class="social-handle">@The-Lazy-Dragon</div></div></a>
-    <a href="https://discord.com/users/763960357214486568" target="_blank" class="social-card clickable" rel="noopener"><div class="social-icon">💬</div><div><div class="social-label">Discord</div><div class="social-handle">slept.dae</div></div></a>
-    <a href="https://open.spotify.com/user/31lom3w2pbow54uirczkccez6pxm" target="_blank" class="social-card clickable" rel="noopener"><div class="social-icon">🎵</div><div><div class="social-label">Spotify</div><div class="social-handle">The Lazy Dragon 👻</div></div></a>
-    <a href="mailto:gauranga.koirala.npl@gmail.com" class="social-card clickable"><div class="social-icon">📧</div><div><div class="social-label">Email</div><div class="social-handle">gauranga.koirala.npl@gmail.com</div></div></a>
+    <a href="https://github.com/The-Lazy-Dragon" target="_blank" rel="noopener" class="social-card clickable"><div class="social-icon">GH</div><div><div class="social-label">GitHub</div><div class="social-handle">@The-Lazy-Dragon</div></div></a>
+    <a href="https://discord.com/users/1510613368866865244" target="_blank" class="social-card clickable" rel="noopener"><div class="social-icon">DC</div><div><div class="social-label">Discord</div><div class="social-handle">slept.dae</div></div></a>
+    <a href="https://open.spotify.com/user/31lom3w2pbow54uirczkccez6pxm" target="_blank" class="social-card clickable" rel="noopener"><div class="social-icon">SP</div><div><div class="social-label">Spotify</div><div class="social-handle">The Lazy Dragon 👻</div></div></a>
+    <a href="mailto:seishihiro.ibarashi@gmail.com" class="social-card clickable"><div class="social-icon">EM</div><div><div class="social-label">Email</div><div class="social-handle">seishihiro.ibarashi@gmail.com</div></div></a>
   </div>
 </section>
 
@@ -592,8 +597,8 @@ footer a:hover{text-decoration:underline}
   <span class="footer-logo">怠竜 · TEARYŪ</span>
   <div>Built with zero frameworks and questionable life choices.</div>
   <div style="margin-top:.5rem;color:#3a486a"><span style="color:var(--accent)">↑↑↓↓←→←→BA</span> · Press <span style="color:var(--accent)">~</span> for secrets · Click the <span style="color:var(--danger)">龍</span></div>
-  <div id="mobile-konami-hint" style="display:none;margin-top:.3rem;color:#3a486a;font-size:.62rem;letter-spacing:2px">📱 swipe ↑↑↓↓←→←→ then tap tap</div>
-  <div style="margin-top:1rem"><a href="https://github.com/The-Lazy-Dragon" class="clickable">GitHub</a> &nbsp;·&nbsp; <a href="legal.html" class="clickable">Privacy</a> &nbsp;·&nbsp; <a href="mailto:gauranga.koirala.npl@gmail.com" class="clickable">Email</a></div>
+  <div id="mobile-konami-hint" style="display:none;margin-top:.3rem;color:#3a486a;font-size:.62rem;letter-spacing:2px">swipe ↑↑↓↓←→←→ then tap tap</div>
+  <div style="margin-top:1rem"><a href="https://github.com/The-Lazy-Dragon" class="clickable">GitHub</a> &nbsp;·&nbsp; <a href="legal.html" class="clickable">Privacy</a> &nbsp;·&nbsp; <a href="mailto:seishihiro.ibarashi@gmail.com" class="clickable">Email</a></div>
 </footer>
 
 <script>
@@ -638,16 +643,16 @@ document.addEventListener('click',e=>{
   const link=e.target.closest('a[href]');
   if(!link)return;
   const href=link.getAttribute('href');
-  // For hash/scroll links — add delay
+  // For hash/scroll links - add delay
   if(href&&href.startsWith('#')&&!link.target){
     e.preventDefault();
-    if(href.length===1)return; // bare '#' — nothing to scroll to
+    if(href.length===1)return; // bare '#' - nothing to scroll to
     cursor.classList.add('loading-state');
     const target=document.querySelector(href);
     setTimeout(()=>{cursor.classList.remove('loading-state');target?.scrollIntoView({behavior:'smooth'})},900);
     return;
   }
-  // For external links — show loading animation but let browser handle navigation
+  // For external links - show loading animation but let browser handle navigation
   cursor.classList.add('loading-state');
   setTimeout(()=>cursor.classList.remove('loading-state'),1200);
 });
@@ -725,7 +730,7 @@ function proceedToWin(){
 // ═══════════════════════════════════════════════
 // TYPEWRITER
 // ═══════════════════════════════════════════════
-const lines=['BSc IT Student','tearyu-datamorph: 9 formats. 91 tests. 3 interfaces.','Building things way too complex for no reason','No frameworks. No installs. One file.','Roam main. Former Alucard. 95.2% WR.','GGMU. Fuck oil money.','MJ is GOAT. LeBron is the real deal.','Builds things. Loves sleep now.','Avid fan and hater of Football Manager.'];
+const lines=['BSc IT Student','tearyu-datamorph: 9 formats. 91 tests. 3 interfaces.','Building things way too complex for no reason','No frameworks. No installs. One file.','Roam main. Former Alucard. 95.2% WR.','GGMU. No oil money.','MJ is GOAT. LeBron is the real deal.','Builds things. Loves sleep now.','Avid fan and hater of Football Manager.'];
 let li=0,ci=0,del=false;const tw=document.getElementById('typewriter');
 function type(){const cur=lines[li];if(!del){tw.textContent=cur.slice(0,++ci);if(ci===cur.length){del=true;setTimeout(type,2200);return}setTimeout(type,55)}else{tw.textContent=cur.slice(0,--ci);if(ci===0){del=false;li=(li+1)%lines.length;setTimeout(type,400);return}setTimeout(type,28)}}
 setTimeout(type,2000);
@@ -797,7 +802,7 @@ const ACHIEVEMENTS=[
   {id:'snake_s5',  icon:'🌱',name:'WARM UP',             desc:'Score 5 in Snake'},
   {id:'snake_s20', icon:'⚡',name:'GETTING THERE',       desc:'Score 20 in Snake'},
   {id:'snake_s40', icon:'🔥',name:'LOCK IN',             desc:'Score 40 in Snake'},
-  {id:'snake_s60', icon:'💀',name:'DANGER ZONE',         desc:'Score 60 in Snake — almost there'},
+  {id:'snake_s60', icon:'💀',name:'DANGER ZONE',         desc:'Score 60 in Snake. Almost there.'},
   {id:'colors',    icon:'🎨',name:'PAINTER',             desc:'Unlock the site color picker'},
 ];
 const unlockedAchs=new Set();
@@ -1053,7 +1058,7 @@ function dpadPress(d){D.keys[d]=true;BR.keys[d]=true;if(d==='left'&&SN.dir.x!==1
 function dpadRelease(d){D.keys[d]=false;BR.keys[d]=false}
 
 // ═══════════════════════════════════════════════
-// RICK — USER-INITIATED CLICK (no popup blocker)
+// RICK - USER-INITIATED CLICK (no popup blocker)
 // ═══════════════════════════════════════════════
 let rickInt;
 function showRick(){
@@ -1165,7 +1170,7 @@ function quizAnswer(i){
   });
   const fb=document.getElementById('quiz-feedback');
   fb.style.color=correct?'#00ff41':'#ff153f';
-  fb.textContent=(correct?'✓ CORRECT! ':'✗ WRONG! ')+q.note;
+  fb.textContent=(correct?'CORRECT! ':'WRONG! ')+q.note;
   document.getElementById('quiz-next').style.display='block';
   spawnBurst(window.innerWidth/2,window.innerHeight/2,correct?['#00ff41','#ffffff']:['#ff153f','#ff6030']);
 }
@@ -1211,7 +1216,7 @@ const TERM_CMDS={
   },
   about:()=>`<span style="color:#e8b85b">怠竜 Tearyū</span>\nBSc IT\nNepali · Filipino/Spanish/Chinese\nBuilds things way more complex than needed.\nAt 3AM. Always. Zero frameworks. One file.`,
   projects:()=>{fxProjects();return`<span style="color:var(--accent)">// Scrolling to projects and highlighting them... //</span>\n<a href="https://the-lazy-dragon.github.io/datamorph/" target="_blank" style="color:var(--accent)" rel="noopener">tearyu-datamorph (Live Converter) ↗</a>\n<a href="https://github.com/The-Lazy-Dragon/datamorph" target="_blank" style="color:var(--accent)" rel="noopener">tearyu-datamorph (GitHub) ↗</a>\n<a href="https://the-lazy-dragon.github.io/NavalStrike/" target="_blank" style="color:var(--accent)" rel="noopener">NavalStrike ↗</a>\n<a href="https://the-lazy-dragon.github.io/lazy-dragons-tictactoe/tictactoe.html" target="_blank" style="color:var(--accent)" rel="noopener">TicTacToe ↗</a>\n<a href="https://github.com/The-Lazy-Dragon/Tearyu-Deadshot-Crosshair" target="_blank" style="color:var(--accent)" rel="noopener">Deadshot Crosshair ↗</a>`},
-  ggmu:()=>{fxGgmu();return`<span style="color:#ff0000;font-size:1.1em">⚽ GLORY GLORY MAN UNITED ⚽</span>\nFuck oil money. We are Manchester. The real one.\nRooney. Scholes. Giggs. Fergie. CANTONA.\nGGMU forever. No matter what. 🔴`},
+  ggmu:()=>{fxGgmu();return`<span style="color:#ff0000;font-size:1.1em">⚽ GLORY GLORY MAN UNITED ⚽</span>\nNo oil money. We are Manchester. The real one.\nRooney. Scholes. Giggs. Fergie. CANTONA.\nGGMU forever. No matter what. 🔴`},
   goat:()=>{fxGoat();return`<span style="color:#e8b85b">🐐 THE GOAT DEBATE 🐐</span>\nFootball: Messi. THE GOAT. No argument.\nRonaldo: GOAT of Scoring and Longevity.\nCR7 defied nature itself. Different legend.\nBasketball: MJ. 6-0. Sealed.\nBut LeBron? Generational. Respect.`},
   mlbb:()=>{fxMlbb();return`<span style="color:var(--accent)">// MOBILE LEGENDS STATS //</span>\nMain: 怠竜Taeryū · 1680765500 (18127)\nMythic ⭐52 peak · Roam Main 🛡️ · 1,369 matches\n\nRetired: 龍神 RyŪjin · 1992586716 (19366)\n<span style="color:#e8b85b">Alucard WR: 95.2% 🩸 · 49 matches · Epic rank</span>\nStill angry at MLBB. Will play again tonight.`},
   sleep:()=>{fxSleep();return`<span style="color:var(--dim)">initiating sleep protocol...</span>\nsleep: false\n# 3AM. Code not done.\n# Dragon does not sleep.\n# (Dragon is very tired though)\n<span style="color:var(--dim)">...sleep rejected.</span>`},
@@ -1246,6 +1251,12 @@ function closeTerm(){document.getElementById('dev-terminal').classList.remove('s
 // MLBB TABS
 // ═══════════════════════════════════════════════
 function switchTab(idx){document.querySelectorAll('.mlbb-tab').forEach((t,i)=>t.classList.toggle('active',i===idx));document.querySelectorAll('.mlbb-panel').forEach((p,i)=>p.classList.toggle('active',i===idx))}
+
+// scroll lock while any full-screen overlay is open (also blocks arrow/space page scroll during games)
+const LOCKERS=['dragon-overlay','rick-screen','credits-overlay','quiz-overlay'];
+function syncScrollLock(){const open=LOCKERS.some(id=>{const el=document.getElementById(id);return el&&(el.classList.contains('show')||el.classList.contains('active')||el.style.opacity==='1')});document.body.classList.toggle('lock-scroll',open)}
+LOCKERS.forEach(id=>{const el=document.getElementById(id);if(el)new MutationObserver(syncScrollLock).observe(el,{attributes:true,attributeFilter:['class','style']})});
+document.addEventListener('keydown',e=>{if(document.body.classList.contains('lock-scroll')&&['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key)&&!(e.target&&e.target.tagName==='INPUT'))e.preventDefault()},true);
 </script>
 </body>
 </html>
