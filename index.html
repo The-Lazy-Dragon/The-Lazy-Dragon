@@ -6,9 +6,10 @@
 <title>怠竜 Tearyū · The Lazy Dragon</title>
 <meta name="description" content="Tearyū builds Discord bots in Node.js, plus small web projects and neon browser games.">
 <meta name="theme-color" content="#182433">
+<link rel="icon" type="image/png" href="assets/logo-64.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#182433;--panel:#1e2e42;--panel2:#162030;--accent:#00fff7;--danger:#ff153f;--crimson:#712637;--mid:#3a486a;--text:#c8e6f0;--dim:#7a9ab0;--glow:0 0 10px #00fff7,0 0 30px #00fff740;--glow-red:0 0 10px #ff153f,0 0 30px #ff153f40}
 *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
@@ -23,10 +24,10 @@ body{background:var(--bg);color:var(--text);font-family:'Share Tech Mono',monosp
 @keyframes loadBlink{0%,100%{opacity:.8}50%{opacity:.15}}
 
 /* ── CURSOR ── */
-#cursor{position:fixed;top:0;left:0;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);font-size:30px;line-height:1;color:var(--accent);text-shadow:var(--glow);user-select:none;transition:color .15s,font-size .15s;will-change:transform}
+#cursor{position:fixed;top:0;left:0;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);font-size:var(--ct,30px);line-height:1;color:var(--accent);text-shadow:var(--glow);user-select:none;transition:color .15s,font-size .15s;will-change:transform}
 #cursor.loading-state{animation:cursorLoad .7s ease-in-out infinite}
-#cursor.hovering{font-size:34px;color:var(--danger);text-shadow:var(--glow-red)}
-#cursor.clicking{font-size:22px}
+#cursor.hovering{font-size:calc(var(--ct,30px)*1.12);color:var(--danger);text-shadow:var(--glow-red)}
+#cursor.clicking{font-size:calc(var(--ct,30px)*.75)}
 @keyframes cursorLoad{0%,100%{opacity:1;transform:translate(-50%,-50%) scale(1)}50%{opacity:.2;transform:translate(-50%,-50%) scale(.6)}}
 #trail-canvas,#click-canvas,#matrix-canvas{position:fixed;inset:0;pointer-events:none}
 #trail-canvas{z-index:99997}#click-canvas{z-index:99996}#matrix-canvas{z-index:8999;opacity:0;transition:opacity .6s}
@@ -64,7 +65,7 @@ body.konami{--accent:#00ff41;--glow:0 0 10px #00ff41,0 0 30px #00ff4160;--text:#
 body.dragon-mode{--accent:#ff153f;--glow:0 0 10px #ff153f,0 0 30px #ff153f60;--text:#ffb0b0;--dim:#aa5555;--mid:#4a1a1a;--panel:#1a0505;--panel2:#0f0303;--bg:#080000;--danger:#ff6030}
 
 /* ── NAV ── */
-.nav-logo{font-family:'Orbitron',sans-serif;font-size:.9rem;font-weight:700;color:var(--accent);text-decoration:none;letter-spacing:2px}
+.nav-logo{font-family:'Dela Gothic One','Noto Sans JP',sans-serif;font-size:.9rem;font-weight:700;color:var(--accent);text-decoration:none;letter-spacing:2px}
 .nav-links{display:flex;gap:2rem;list-style:none}
 .nav-links a{color:var(--dim);text-decoration:none;font-size:.75rem;letter-spacing:2px;text-transform:uppercase;transition:color .2s;position:relative}
 .nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--accent);transition:width .3s}
@@ -76,7 +77,7 @@ section{padding:6rem 3rem;max-width:1100px;margin:0 auto}
 #hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 3rem;max-width:100%;position:relative;overflow:hidden}
 .hero-bg-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,255,247,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,255,247,.03) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 30%,transparent 100%)}
 .hero-tag{font-size:.7rem;letter-spacing:4px;color:var(--accent);text-transform:uppercase;margin-bottom:1.5rem;opacity:0;animation:fadeUp .6s .3s forwards}
-.hero-name{font-family:'Orbitron',sans-serif;font-size:clamp(2rem,8vw,7rem);font-weight:900;line-height:.95;color:var(--text);margin-bottom:.5rem;opacity:0;animation:fadeUp .6s .5s forwards}
+.hero-name{font-family:'Dela Gothic One','Noto Sans JP',sans-serif;font-size:clamp(2rem,8vw,7rem);font-weight:900;line-height:.95;color:var(--text);margin-bottom:.5rem;opacity:0;animation:fadeUp .6s .5s forwards}
 .hero-name .kanji{display:block;font-size:clamp(1rem,4vw,3.5rem);color:var(--accent);letter-spacing:6px;margin-bottom:.3rem}
 .glitch{position:relative;display:inline-block}
 .glitch::before,.glitch::after{content:attr(data-text);position:absolute;top:0;left:0;width:100%;height:100%;opacity:0}
@@ -110,13 +111,13 @@ section{padding:6rem 3rem;max-width:1100px;margin:0 auto}
 /* ── GAME OVERLAY ── */
 #dragon-overlay{position:fixed;inset:0;z-index:9990;background:#000;opacity:0;pointer-events:none;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.7rem;transition:opacity .4s;overflow-y:auto;padding:1rem}
 #dragon-overlay.active{opacity:1;pointer-events:all}
-#game-title{font-family:'Orbitron',sans-serif;font-size:clamp(.85rem,3vw,1.4rem);font-weight:900;color:var(--danger);text-shadow:var(--glow-red);letter-spacing:4px;text-align:center}
+#game-title{font-family:'Dela Gothic One','Noto Sans JP',sans-serif;font-size:clamp(.85rem,3vw,1.4rem);font-weight:900;color:var(--danger);text-shadow:var(--glow-red);letter-spacing:4px;text-align:center}
 #game-sub{font-size:.62rem;letter-spacing:2px;color:#ff153f80;text-align:center}
 .game-wrap{position:relative;display:inline-block}
 #game-canvas{display:block;border:1px solid var(--danger);box-shadow:var(--glow-red);max-width:min(340px,calc(100vw - 40px))}
 .game-screen{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:1rem;background:rgba(0,0,0,.93);text-align:center;padding:1rem}
 .game-screen.show{display:flex}
-.gs-title{font-family:'Orbitron',sans-serif;font-size:clamp(.9rem,4vw,1.8rem);font-weight:900;letter-spacing:3px}
+.gs-title{font-family:'Dela Gothic One','Noto Sans JP',sans-serif;font-size:clamp(.9rem,4vw,1.8rem);font-weight:900;letter-spacing:3px}
 .gs-sub{font-size:.68rem;letter-spacing:1px;color:var(--dim);line-height:1.9;max-width:280px}
 .gs-btn{font-family:'Share Tech Mono',monospace;font-size:.7rem;letter-spacing:2px;padding:.6rem 1.4rem;border:1px solid var(--accent);color:var(--accent);background:transparent;cursor:none;transition:all .2s;text-transform:uppercase}
 .gs-btn:hover{background:var(--accent);color:var(--bg)}
@@ -131,10 +132,10 @@ section{padding:6rem 3rem;max-width:1100px;margin:0 auto}
 /* ── RICK SCREEN ── */
 #rick-screen{position:fixed;inset:0;z-index:99990;background:#000;display:none;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;text-align:center;padding:2rem}
 #rick-screen.show{display:flex}
-#rick-title{font-family:'Orbitron',sans-serif;font-size:clamp(.8rem,2.5vw,1.3rem);color:var(--danger);letter-spacing:3px;text-shadow:var(--glow-red)}
-#rick-count{font-family:'Orbitron',sans-serif;font-size:5rem;font-weight:900;color:var(--accent);text-shadow:var(--glow);animation:loadPulse .8s ease-in-out infinite}
+#rick-title{font-family:'Dela Gothic One','Noto Sans JP',sans-serif;font-size:clamp(.8rem,2.5vw,1.3rem);color:var(--danger);letter-spacing:3px;text-shadow:var(--glow-red)}
+#rick-count{font-family:'Dela Gothic One','Noto Sans JP',sans-serif;font-size:5rem;font-weight:900;color:var(--accent);text-shadow:var(--glow);animation:loadPulse .8s ease-in-out infinite}
 #rick-msg{font-size:.75rem;color:var(--dim);letter-spacing:2px}
-#rick-prize-btn{display:none;font-family:'Orbitron',sans-serif;font-size:1rem;font-weight:700;letter-spacing:3px;padding:1rem 2.5rem;background:var(--danger);color:#fff;border:none;cursor:none;text-decoration:none;text-transform:uppercase;animation:orbPulse 1.5s infinite;box-shadow:var(--glow-red);transition:transform .2s}
+#rick-prize-btn{display:none;font-family:'Dela Gothic One','Noto Sans JP',sans-serif;font-size:1rem;font-weight:700;letter-spacing:3px;padding:1rem 2.5rem;background:var(--danger);color:#fff;border:none;cursor:none;text-decoration:none;text-transform:uppercase;animation:orbPulse 1.5s infinite;box-shadow:var(--glow-red);transition:transform .2s}
 #rick-prize-btn:hover{transform:scale(1.05)}
 #rick-close{display:none;font-size:.65rem;letter-spacing:3px;color:var(--dim);cursor:none;border:1px solid var(--mid);padding:.4rem 1.2rem;transition:all .2s;background:transparent;font-family:'Share Tech Mono',monospace;text-decoration:none}
 #rick-close:hover{color:var(--accent);border-color:var(--accent)}
@@ -153,7 +154,7 @@ section{padding:6rem 3rem;max-width:1100px;margin:0 auto}
 .cp-row input[type=range]{width:120px;accent-color:var(--accent)}
 #cp-close{font-size:.6rem;letter-spacing:2px;cursor:none;color:var(--dim);border:none;background:transparent;font-family:'Share Tech Mono',monospace}
 #cp-close:hover{color:var(--danger)}
-.cr-title{font-family:'Orbitron',sans-serif;font-size:clamp(1.4rem,4vw,2.5rem);font-weight:900;color:var(--accent);text-shadow:var(--glow);letter-spacing:6px;margin-bottom:.5rem}
+.cr-title{font-family:'Dela Gothic One','Noto Sans JP',sans-serif;font-size:clamp(1.4rem,4vw,2.5rem);font-weight:900;color:var(--accent);text-shadow:var(--glow);letter-spacing:6px;margin-bottom:.5rem}
 .cr-sub{font-size:.75rem;color:var(--dim);letter-spacing:3px;margin-bottom:3rem}
 .cr-section{margin:2.5rem 0}
 .cr-role{font-size:.6rem;color:var(--dim);letter-spacing:4px;text-transform:uppercase;margin-bottom:.4rem}
@@ -169,7 +170,7 @@ section{padding:6rem 3rem;max-width:1100px;margin:0 auto}
 #quiz-overlay.show{display:flex;animation:fadeUp .5s forwards}
 #quiz-header{font-size:.65rem;letter-spacing:4px;color:var(--dim);text-transform:uppercase}
 #quiz-disclaimer{font-size:.62rem;color:#ff153f80;letter-spacing:2px;line-height:1.7;max-width:500px}
-#quiz-q{font-family:'Orbitron',sans-serif;font-size:clamp(.9rem,2.5vw,1.4rem);font-weight:700;color:var(--text);letter-spacing:2px;max-width:600px;line-height:1.5}
+#quiz-q{font-family:'Dela Gothic One','Noto Sans JP',sans-serif;font-size:clamp(.9rem,2.5vw,1.4rem);font-weight:700;color:var(--text);letter-spacing:2px;max-width:600px;line-height:1.5}
 #quiz-counter{font-size:.65rem;color:var(--dim);letter-spacing:3px}
 .quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;width:100%;max-width:500px}
 .quiz-opt{font-family:'Share Tech Mono',monospace;font-size:.72rem;letter-spacing:1px;padding:.7rem 1rem;border:1px solid var(--mid);color:var(--text);background:transparent;cursor:none;transition:all .2s;text-align:left}
@@ -181,7 +182,7 @@ section{padding:6rem 3rem;max-width:1100px;margin:0 auto}
 #quiz-next{font-family:'Share Tech Mono',monospace;font-size:.7rem;letter-spacing:3px;padding:.5rem 1.5rem;border:1px solid var(--accent);color:var(--accent);background:transparent;cursor:none;transition:all .2s;display:none}
 #quiz-next:hover{background:var(--accent);color:var(--bg)}
 #quiz-result{display:none;flex-direction:column;align-items:center;gap:1rem;text-align:center}
-.quiz-score-title{font-family:'Orbitron',sans-serif;font-size:clamp(1rem,3vw,2rem);font-weight:900;color:var(--accent)}
+.quiz-score-title{font-family:'Dela Gothic One','Noto Sans JP',sans-serif;font-size:clamp(1rem,3vw,2rem);font-weight:900;color:var(--accent)}
 .quiz-score-msg{font-size:.78rem;color:var(--dim);letter-spacing:2px;line-height:1.8;max-width:500px}
 #quiz-close{font-family:'Share Tech Mono',monospace;font-size:.7rem;letter-spacing:3px;padding:.5rem 1.5rem;border:1px solid var(--mid);color:var(--dim);background:transparent;cursor:none;transition:all .2s}
 #quiz-close:hover{border-color:var(--accent);color:var(--accent)}
@@ -203,7 +204,7 @@ section{padding:6rem 3rem;max-width:1100px;margin:0 auto}
 /* ── SECTION HEADERS ── */
 .section-header{display:flex;align-items:center;gap:1rem;margin-bottom:3rem}
 .section-num{font-size:.7rem;color:var(--accent);letter-spacing:2px}
-.section-title{font-family:'Orbitron',sans-serif;font-size:clamp(1.1rem,3vw,2rem);font-weight:700;color:var(--text);letter-spacing:3px;text-transform:uppercase}
+.section-title{font-family:'Dela Gothic One','Noto Sans JP',sans-serif;font-size:clamp(1.1rem,3vw,2rem);font-weight:700;color:var(--text);letter-spacing:3px;text-transform:uppercase}
 .section-line{flex:1;height:1px;background:var(--mid)}
 
 /* ── TERMINAL BLOCK ── */
@@ -225,7 +226,7 @@ section{padding:6rem 3rem;max-width:1100px;margin:0 auto}
 .project-card.red-accent::before{background:var(--danger)}.project-card.red-accent:hover{border-color:var(--danger);box-shadow:4px 4px 0 #712637}
 .project-card.glow-highlight{border-color:var(--accent)!important;box-shadow:0 0 20px var(--accent)!important;transition:none!important}
 .project-icon{font-size:1.8rem;margin-bottom:1rem}
-.project-name{font-family:'Orbitron',sans-serif;font-size:1rem;font-weight:700;color:var(--text);margin-bottom:.3rem;letter-spacing:1px}
+.project-name{font-family:'Dela Gothic One','Noto Sans JP',sans-serif;font-size:1rem;font-weight:700;color:var(--text);margin-bottom:.3rem;letter-spacing:1px}
 .project-version{font-size:.65rem;color:var(--accent);letter-spacing:2px}
 .project-desc{font-size:.78rem;color:var(--dim);line-height:1.7;margin:1rem 0}
 .project-badges{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.2rem}
@@ -249,7 +250,7 @@ section{padding:6rem 3rem;max-width:1100px;margin:0 auto}
 .game-card{background:var(--panel2);border:1px solid var(--mid);padding:1.5rem}
 .game-header{display:flex;align-items:center;gap:.8rem;margin-bottom:1.2rem;padding-bottom:.8rem;border-bottom:1px solid var(--mid)}
 .game-icon{font-size:1.4rem}
-.game-title{font-family:'Orbitron',sans-serif;font-size:.8rem;font-weight:700;color:var(--accent);letter-spacing:2px}
+.game-title{font-family:'Dela Gothic One','Noto Sans JP',sans-serif;font-size:.8rem;font-weight:700;color:var(--accent);letter-spacing:2px}
 .game-subtitle{font-size:.65rem;color:var(--dim);margin-top:.15rem}
 .game-stat{display:flex;justify-content:space-between;align-items:center;padding:.35rem 0;border-bottom:1px solid #ffffff06;font-size:.72rem}
 .game-stat:last-child{border-bottom:none}
@@ -271,7 +272,7 @@ section{padding:6rem 3rem;max-width:1100px;margin:0 auto}
 
 /* ── FOOTER ── */
 footer{border-top:1px solid var(--mid);padding:3rem;text-align:center;font-size:.72rem;color:var(--dim);line-height:2}
-footer .footer-logo{font-family:'Orbitron',sans-serif;font-size:.9rem;color:var(--accent);letter-spacing:3px;display:block;margin-bottom:.5rem}
+footer .footer-logo{font-family:'Dela Gothic One','Noto Sans JP',sans-serif;font-size:.9rem;color:var(--accent);letter-spacing:3px;display:block;margin-bottom:.5rem}
 footer a{color:var(--accent);text-decoration:none}
 footer a:hover{text-decoration:underline}
 
@@ -289,10 +290,73 @@ footer a:hover{text-decoration:underline}
 body.lock-scroll{overflow:hidden}html:has(body.lock-scroll){overflow:hidden}
 #dragon-overlay,#quiz-overlay,#credits-overlay,#rick-screen{overscroll-behavior:contain}
 #ach-btn{font-family:'Share Tech Mono',monospace;font-size:.7rem;letter-spacing:2px}
-.project-icon{font-family:'Orbitron','Noto Sans JP',sans-serif;font-size:1.6rem;line-height:1;color:var(--accent);margin-bottom:1rem}
-.social-icon,.game-icon{font-family:'Orbitron',sans-serif;font-size:.65rem;letter-spacing:1px;color:var(--accent);border:1px solid var(--mid);min-width:2.4rem;height:2.4rem;display:flex;align-items:center;justify-content:center}
+.project-icon{font-family:'Dela Gothic One','Noto Sans JP',sans-serif;font-size:1.6rem;line-height:1;color:var(--accent);margin-bottom:1rem}
+.social-icon,.game-icon{font-family:'Dela Gothic One','Noto Sans JP',sans-serif;font-size:.65rem;letter-spacing:1px;color:var(--accent);border:1px solid var(--mid);min-width:2.4rem;height:2.4rem;display:flex;align-items:center;justify-content:center}
 .locked-card{border-style:dashed}
 #card-skills .proj-link{color:var(--dim)}#card-skills .proj-link[href]{color:var(--accent)}
+/* ===== pass 5: less template, more me ===== */
+*{font-synthesis:none}
+:root{--glow:none;--glow-red:none}
+body::before{display:none}
+body.konami::before,html[data-theme="amber"] body::before{display:block}
+.hero-bg-grid{display:none}
+#hero{isolation:isolate}
+.hero-logo{position:absolute;right:-2%;top:50%;transform:translateY(-52%) rotate(-4deg);width:min(46vw,540px);z-index:-1;pointer-events:none}
+.hero-name{font-size:clamp(1.8rem,7vw,5.2rem);line-height:1.08;letter-spacing:0}
+.hero-name .kanji{letter-spacing:4px}
+.section-title{letter-spacing:1px}.project-name,.nav-logo,.game-title,footer .footer-logo{letter-spacing:0}
+.nav-logo{display:flex;align-items:center;gap:.6rem}.nav-img{width:1.9rem;height:1.9rem}
+.hanko{display:inline-grid;place-items:center;width:1.9rem;height:1.9rem;margin-right:.7rem;background:var(--danger);color:var(--bg);font-family:'Dela Gothic One','Noto Sans JP',sans-serif;font-size:1rem;letter-spacing:0;transform:rotate(-6deg);vertical-align:middle}
+#bots .projects-grid{display:block;border-top:2px solid var(--mid)}
+#bots .project-card{display:grid;grid-template-columns:2.6rem 13rem 1fr auto;grid-template-areas:'i n d b' 'i v d b';align-items:start;gap:.15rem 1rem;padding:1rem .2rem;background:none;border:0;border-bottom:1px solid var(--mid);transform:none;box-shadow:none!important}
+#bots .project-card::before{width:2px}
+#bots .project-card:hover{border-color:var(--mid);background:var(--panel2)}
+#bots .project-icon{grid-area:i;font-size:1.5rem;margin:0}#bots .project-name{grid-area:n;font-size:.95rem;margin:0}#bots .project-version{grid-area:v;display:block}
+#bots .project-desc{grid-area:d;margin:0}#bots .project-badges{grid-area:b;margin:0;flex-wrap:nowrap}
+.art-note{color:var(--dim);max-width:60ch;margin-bottom:2rem;font-size:.8rem;line-height:1.8}
+.art-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1.2rem 1rem}
+.art-grid figure{margin:0;text-align:center}
+.art-grid img{width:100%;max-width:150px;aspect-ratio:1;object-fit:contain;background:var(--panel2);border:1px solid var(--mid);border-radius:50%;padding:.4rem}
+.art-grid figure:nth-child(odd) img{transform:rotate(-2deg)}.art-grid figure:nth-child(even) img{transform:rotate(1.5deg)}
+.art-grid figcaption{margin-top:.5rem;font-size:.65rem;letter-spacing:2px;color:var(--dim);text-transform:uppercase}
+.now-list{list-style:none;max-width:62ch}
+.now-list li{padding:.7rem 0;border-bottom:1px dashed var(--mid);font-size:.85rem;line-height:1.7}
+.now-list span{color:var(--danger);margin-right:.6rem;text-transform:uppercase;letter-spacing:2px;font-size:.7rem}
+@media(max-width:760px){.hero-logo{width:78vw;right:-18%;opacity:.2}#bots .project-card{grid-template-columns:2.4rem 1fr;grid-template-areas:'i n' 'i v' '. d' '. b';gap:.2rem .8rem}#bots .project-desc{margin-top:.5rem}#bots .project-badges{flex-wrap:wrap;margin-top:.6rem}}
+/* game menu: five buttons fit the 340x420 canvas */
+#game-select-screen{justify-content:flex-start;padding-top:1.1rem;gap:.55rem}
+#game-select-screen .gs-title{font-size:1.1rem;line-height:1.15}
+#game-select-screen .gs-sub{font-size:.6rem;line-height:1.6}
+#game-select-screen .gs-btn-row{display:grid;grid-template-columns:1fr 1fr;gap:.45rem;width:100%}
+#game-select-screen .gs-btn{padding:.45rem .3rem;font-size:.62rem;line-height:1.4}
+#game-select-screen .gs-btn:last-child{grid-column:1/-1}
+.gs-btn.gold{border-color:#e8b85b;color:#e8b85b}.gs-btn.gold:hover{background:#e8b85b;color:var(--bg)}
+.gs-btn.lime{border-color:#b5e853;color:#b5e853}.gs-btn.lime:hover{background:#b5e853;color:var(--bg)}
+/* style panel */
+#style-btn{position:fixed;left:1rem;bottom:1rem;z-index:9996;font:.65rem 'Share Tech Mono',monospace;letter-spacing:2px;padding:.45rem .9rem;background:var(--panel2);color:var(--accent);border:1px solid var(--accent);cursor:none}
+#style-btn:hover{background:var(--accent);color:var(--bg)}
+#style-panel{position:fixed;left:1rem;bottom:3.6rem;z-index:9996;width:min(330px,calc(100vw - 2rem));max-height:72vh;overflow:auto;background:var(--panel2);border:1px solid var(--accent);padding:1rem;display:none;box-shadow:6px 6px 0 var(--mid)}
+#style-panel.show{display:block}
+.sp-h{font-size:.6rem;letter-spacing:3px;color:var(--accent);margin:.2rem 0 .5rem}
+.sp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.35rem;margin-bottom:.9rem}
+.sp-grid button{font:.6rem 'Share Tech Mono',monospace;padding:.4rem .2rem;background:transparent;color:var(--text);border:1px solid var(--mid);cursor:none;display:flex;flex-direction:column;align-items:center;gap:.25rem}
+.sp-grid button.sel{border-color:var(--accent);color:var(--accent)}
+.sp-grid i{display:block;width:100%;height:.45rem;background:linear-gradient(90deg,var(--c1) 50%,var(--c2) 50%)}
+.sp-row{display:flex;align-items:center;justify-content:space-between;gap:.6rem;font-size:.65rem;color:var(--dim);margin-bottom:.7rem}
+.sp-row input[type=text]{width:4rem;background:transparent;border:1px solid var(--mid);color:var(--text);padding:.25rem;font:inherit;text-align:center}
+.sp-row button,.sp-file{font:.6rem 'Share Tech Mono',monospace;padding:.3rem .6rem;background:transparent;color:var(--text);border:1px solid var(--mid);cursor:none}
+.sp-row input[type=range]{width:7rem;accent-color:var(--accent)}
+@media(hover:none){.sp-cur{display:none}}
+/* cursor skins */
+#cursor.img{width:var(--cs,40px);height:var(--cs,40px);background-size:contain;background-repeat:no-repeat;background-position:center;font-size:0;text-shadow:none}
+#cursor.img.hovering{transform:translate(-50%,-50%) scale(1.25)}#cursor.img.clicking{transform:translate(-50%,-50%) scale(.85)}
+body.sys-cursor,body.sys-cursor *{cursor:auto!important}body.sys-cursor #cursor{display:none}
+/* themes */
+html[data-theme="sakura"]{--bg:#2a1a24;--panel:#36212e;--panel2:#24161e;--accent:#ff9ec7;--danger:#ff5d8f;--crimson:#7a2f4f;--mid:#5b3a4d;--text:#ffe8f1;--dim:#b78aa0}
+html[data-theme="amber"]{--bg:#1a1205;--panel:#261b09;--panel2:#150f04;--accent:#ffb000;--danger:#ff5a1f;--crimson:#6b2a0f;--mid:#5c4310;--text:#ffdf9e;--dim:#a67c1f}
+html[data-theme="ice"]{--bg:#0d1b26;--panel:#12283a;--panel2:#0a1621;--accent:#7fd8ff;--danger:#ff7a90;--crimson:#5a2a3a;--mid:#2c4a63;--text:#dff3ff;--dim:#6f93ab}
+html[data-theme="paper"]{--bg:#f2efe8;--panel:#fffdf8;--panel2:#ebe7de;--accent:#0a6b6b;--danger:#b3261e;--crimson:#e7c3bf;--mid:#cfc9bb;--text:#1d1d1b;--dim:#6b665c}
+html[data-theme="mono"]{--bg:#111;--panel:#1a1a1a;--panel2:#0d0d0d;--accent:#eaeaea;--danger:#ff4d4d;--crimson:#4a2323;--mid:#3a3a3a;--dim:#808080;--text:#d0d0d0}
 </style>
 </head>
 <body>
@@ -330,10 +394,10 @@ body.lock-scroll{overflow:hidden}html:has(body.lock-scroll){overflow:hidden}
       <div class="gs-sub">Five games. One pride.<br>D-Pad / swipe on canvas for mobile.</div>
       <div class="gs-btn-row">
         <button class="gs-btn red clickable" onclick="selectGame('dragon')">DRAGON<br><span style="font-size:.58rem;opacity:.7">Dodge fireballs · 10s · Easy</span></button>
-        <button class="gs-btn clickable" onclick="selectGame('breakout')" style="border-color:#e8b85b;color:#e8b85b">BREAKOUT<br><span style="font-size:.58rem;opacity:.7">Break bricks · Medium</span></button>
+        <button class="gs-btn gold clickable" onclick="selectGame('breakout')">BREAKOUT<br><span style="font-size:.58rem;opacity:.7">Break bricks · Medium</span></button>
         <button class="gs-btn clickable" onclick="selectGame('snake')">SNAKE<br><span style="font-size:.58rem;opacity:.7">Score 80 to win · Hard</span></button>
-        <button class="gs-btn clickable" onclick="selectGame('typer')" style="border-color:#b5e853;color:#b5e853">CODE TYPER<br><span style="font-size:.58rem;opacity:.7">12 words · 45s · Keyboard</span></button>
-        <button class="gs-btn clickable" onclick="selectGame('memory')" style="border-color:#ff153f;color:#ff153f">KANJI MATCH<br><span style="font-size:.58rem;opacity:.7">8 pairs · 24 moves</span></button>
+        <button class="gs-btn lime clickable" onclick="selectGame('typer')">CODE TYPER<br><span style="font-size:.58rem;opacity:.7">12 words · 45s · Keyboard</span></button>
+        <button class="gs-btn red clickable" onclick="selectGame('memory')">KANJI MATCH<br><span style="font-size:.58rem;opacity:.7">8 pairs · 24 moves</span></button>
       </div>
     </div>
     <div id="game-over-screen" class="game-screen">
@@ -374,7 +438,7 @@ body.lock-scroll{overflow:hidden}html:has(body.lock-scroll){overflow:hidden}
   <div id="rick-msg">Preparing your reward...</div>
   <iframe id="rick-frame" style="display:none;width:min(560px,90vw);aspect-ratio:16/9;border:2px solid var(--danger);box-shadow:var(--glow-red)" src="" frameborder="0" allow="autoplay;encrypted-media;fullscreen" referrerpolicy="strict-origin-when-cross-origin" title="prize" allowfullscreen></iframe>
   <div id="rick-redirect-msg" style="display:none;font-size:.8rem;letter-spacing:2px;color:var(--accent);text-align:center;max-width:400px;line-height:2">🎵 You've been rickrolled.<br><span style="color:var(--dim);font-size:.7rem">Opening in a new tab because YouTube hates fun. Blocked by your browser? Hit the button.</span></div>
-  <a id="rick-prize-btn" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" rel="noopener" class="clickable" style="display:none;font-family:'Orbitron',sans-serif;font-size:.85rem;font-weight:700;letter-spacing:3px;padding:.9rem 2rem;background:var(--danger);color:#fff;border:none;text-transform:uppercase;animation:orbPulse 1.5s infinite;box-shadow:var(--glow-red);text-decoration:none">🎵 OPEN RICKROLL ↗</a>
+  <a id="rick-prize-btn" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" rel="noopener" class="clickable" style="display:none;font-family:'Dela Gothic One','Noto Sans JP',sans-serif;font-size:.85rem;font-weight:700;letter-spacing:3px;padding:.9rem 2rem;background:var(--danger);color:#fff;border:none;text-transform:uppercase;animation:orbPulse 1.5s infinite;box-shadow:var(--glow-red);text-decoration:none">🎵 OPEN RICKROLL ↗</a>
   <a id="rick-close" href="#" class="clickable" onclick="closeRick();return false" style="display:none">[ i knew it. close. ]</a>
 </div>
 
@@ -446,11 +510,12 @@ body.lock-scroll{overflow:hidden}html:has(body.lock-scroll){overflow:hidden}
 
 <!-- NAV -->
 <nav id="main-nav">
-  <a href="#hero" class="nav-logo clickable">怠竜</a>
+  <a href="#hero" class="nav-logo clickable"><img class="nav-img" src="assets/logo-64.png" alt="">怠竜</a>
   <ul class="nav-links">
     <li><a href="#about"    class="clickable">About</a></li>
     <li><a href="#projects" class="clickable">Projects</a></li>
     <li><a href="#bots"     class="clickable">Bots</a></li>
+    <li><a href="#art"      class="clickable">Art</a></li>
     <li><a href="#stack"    class="clickable">Stack</a></li>
     <li><a href="#gaming"   class="clickable">Gaming</a></li>
     <li><a href="#contact"  class="clickable">Contact</a></li>
@@ -459,7 +524,8 @@ body.lock-scroll{overflow:hidden}html:has(body.lock-scroll){overflow:hidden}
 
 <section id="hero">
   <div class="hero-bg-grid"></div>
-  <div class="hero-tag">// BSc IT Student</div>
+  <img class="hero-logo" src="assets/logo.webp" alt="Red brush-stroke dragon curled inside a circle, the Tearyū emblem">
+  <div class="hero-tag"><span class="hanko">怠</span>BSc IT student</div>
   <div class="hero-name"><span class="kanji">怠竜 TEARYŪ</span><span class="glitch" data-text="THE LAZY DRAGON">THE LAZY DRAGON</span></div>
   <div class="hero-subtitle"><span id="typewriter"></span><span class="cursor-blink"></span></div>
   <div class="hero-cta">
@@ -544,8 +610,24 @@ body.lock-scroll{overflow:hidden}html:has(body.lock-scroll){overflow:hidden}
   </div>
 </section>
 
+<section id="art">
+  <div class="section-header reveal"><span class="section-num">04 //</span><h2 class="section-title">Art</h2><div class="section-line"></div></div>
+  <p class="art-note reveal">Avatar decorations for Yapper, drawn in code with Python and Pillow and kept under the 2 MB upload cap. The red dragon at the top of the page is the emblem.</p>
+  <div class="art-grid reveal"><figure><img src="assets/ring-reticle.webp" alt="Thin red ring with corner brackets and a crosshair" loading="lazy"><figcaption>reticle</figcaption></figure><figure><img src="assets/ring-null.webp" alt="Red ring with a gap and an error: null label" loading="lazy"><figcaption>null error</figcaption></figure><figure><img src="assets/ring-segfault.webp" alt="Red ring with SEGFAULT lettering and hex addresses" loading="lazy"><figcaption>segfault</figcaption></figure><figure><img src="assets/ring-git.webp" alt="Red ring drawn as a git branch graph with commit nodes" loading="lazy"><figcaption>git graph</figcaption></figure><figure><img src="assets/ring-roulette.webp" alt="Casino roulette wheel as an avatar ring" loading="lazy"><figcaption>roulette royale</figcaption></figure><figure><img src="assets/ring-dragon.webp" alt="Red dragon curled around the ring, asleep, with zzz" loading="lazy"><figcaption>sleepy dragon</figcaption></figure></div>
+</section>
+
+<section id="now">
+  <div class="section-header reveal"><span class="section-num">05 //</span><h2 class="section-title">Now</h2><div class="section-line"></div></div>
+  <ul class="now-list reveal">
+    <li><span>porting</span>Ryugu-Bot to Yapper, keeping the Discord version in step</li>
+    <li><span>rebuilding</span>Maid Cafe for Yapin' on a database shared with the Discord one</li>
+    <li><span>training</span>Agent 007's own order and mood models so it leans on the LLM less</li>
+    <li><span>sleeping</span>eight hours. it is going well.</li>
+  </ul>
+</section>
+
 <section id="stack">
-  <div class="section-header reveal"><span class="section-num">04 //</span><h2 class="section-title">Stack</h2><div class="section-line"></div></div>
+  <div class="section-header reveal"><span class="section-num">06 //</span><h2 class="section-title">Stack</h2><div class="section-line"></div></div>
   <div class="stack-grid reveal">
     <div class="stack-group">
       <div class="stack-group-title">// Comfortable With</div>
@@ -561,7 +643,7 @@ body.lock-scroll{overflow:hidden}html:has(body.lock-scroll){overflow:hidden}
 </section>
 
 <section id="gaming">
-  <div class="section-header reveal"><span class="section-num">05 //</span><h2 class="section-title">Gaming IDs</h2><div class="section-line"></div></div>
+  <div class="section-header reveal"><span class="section-num">07 //</span><h2 class="section-title">Gaming IDs</h2><div class="section-line"></div></div>
   <div class="gaming-grid">
     <div class="game-card reveal">
       <div class="game-header"><div class="game-icon">ML</div><div><div class="game-title">Mobile Legends</div><div class="game-subtitle">Bang Bang · Roam Main</div></div></div>
@@ -602,7 +684,7 @@ body.lock-scroll{overflow:hidden}html:has(body.lock-scroll){overflow:hidden}
 </section>
 
 <section id="contact">
-  <div class="section-header reveal"><span class="section-num">06 //</span><h2 class="section-title">Find Me</h2><div class="section-line"></div></div>
+  <div class="section-header reveal"><span class="section-num">08 //</span><h2 class="section-title">Find Me</h2><div class="section-line"></div></div>
   <div class="socials-grid reveal">
     <a href="https://github.com/The-Lazy-Dragon" target="_blank" rel="noopener" class="social-card clickable"><div class="social-icon">GH</div><div><div class="social-label">GitHub</div><div class="social-handle">@The-Lazy-Dragon</div></div></a>
     <a href="https://discord.com/users/1510613368866865244" target="_blank" class="social-card clickable" rel="noopener"><div class="social-icon">DC</div><div><div class="social-label">Discord</div><div class="social-handle">slept.dae</div></div></a>
@@ -650,8 +732,8 @@ document.addEventListener('mousemove',e=>{cursor.style.left=e.clientX+'px';curso
 function attachClickables(){
   document.querySelectorAll('a,button,.clickable,[onclick]').forEach(el=>{
     if(el._ha)return;el._ha=true;
-    el.addEventListener('mouseenter',()=>{cursor.textContent='↝';cursor.classList.add('hovering');playHover()});
-    el.addEventListener('mouseleave',()=>{cursor.textContent='◌';cursor.classList.remove('hovering')});
+    el.addEventListener('mouseenter',()=>{cursor.textContent=(window.xCurHover!==undefined?window.xCurHover:'↝');cursor.classList.add('hovering');playHover()});
+    el.addEventListener('mouseleave',()=>{cursor.textContent=(window.xCurGlyph!==undefined?window.xCurGlyph:'◌');cursor.classList.remove('hovering')});
   });
 }
 attachClickables();
@@ -687,8 +769,8 @@ document.addEventListener('mouseup',()=>cursor.classList.remove('clicking'));
 const tc=document.getElementById('trail-canvas'),tctx=tc.getContext('2d');
 function rT(){tc.width=window.innerWidth;tc.height=window.innerHeight}rT();window.addEventListener('resize',rT);
 const dots=[];let lastT=0;
-document.addEventListener('mousemove',e=>{if(Date.now()-lastT<40)return;lastT=Date.now();dots.push({x:e.clientX,y:e.clientY,life:1})});
-(function tl(){tctx.clearRect(0,0,tc.width,tc.height);for(let i=dots.length-1;i>=0;i--){const d=dots[i];d.life-=.045;if(d.life<=0){dots.splice(i,1);continue}tctx.beginPath();tctx.arc(d.x,d.y,3*d.life,0,Math.PI*2);tctx.fillStyle=`rgba(0,255,247,${d.life*.55})`;tctx.fill()}requestAnimationFrame(tl)})();
+document.addEventListener('mousemove',e=>{if(window.xNoTrail||Date.now()-lastT<40)return;lastT=Date.now();dots.push({x:e.clientX,y:e.clientY,life:1})});
+(function tl(){tctx.clearRect(0,0,tc.width,tc.height);for(let i=dots.length-1;i>=0;i--){const d=dots[i];d.life-=.045;if(d.life<=0){dots.splice(i,1);continue}tctx.beginPath();tctx.arc(d.x,d.y,3*d.life,0,Math.PI*2);tctx.globalAlpha=d.life*.55;tctx.fillStyle=window.xAcc||'#00fff7';tctx.fill();tctx.globalAlpha=1}requestAnimationFrame(tl)})();
 
 // ═══════════════════════════════════════════════
 // CLICK BURST
@@ -898,7 +980,7 @@ function dragonDraw(){
   if(D.invTimer<=0||Math.floor(D.invTimer*10)%2===0){GX.strokeStyle='#00fff7';GX.lineWidth=2;GX.shadowBlur=12;GX.shadowColor='#00fff7';GX.strokeRect(p.x,p.y,p.w,p.h);GX.fillStyle='#00fff7';GX.font='22px Share Tech Mono';GX.textAlign='center';GX.textBaseline='middle';GX.fillText('怠',p.x+p.w/2,p.y+p.h/2);GX.shadowBlur=0}
   D.enemies.forEach(e=>{GX.fillStyle='#ff153f';GX.shadowBlur=8;GX.shadowColor='#ff153f';GX.fillRect(e.x,e.y,e.w,e.h);GX.shadowBlur=0;GX.fillStyle='#fff';GX.font='16px serif';GX.textAlign='center';GX.textBaseline='middle';GX.fillText('🔥',e.x+e.w/2,e.y+e.h/2)});
   GX.shadowBlur=0;GX.textBaseline='alphabetic';
-  GX.fillStyle='#00fff7';GX.font='bold 13px Orbitron,monospace';GX.textAlign='left';GX.fillText(`TIME: ${Math.ceil(D.timer)}s`,10,22);
+  GX.fillStyle='#00fff7';GX.font='bold 13px "Share Tech Mono",monospace';GX.textAlign='left';GX.fillText(`TIME: ${Math.ceil(D.timer)}s`,10,22);
   GX.textAlign='right';GX.fillStyle='#ff153f';GX.fillText('♥'.repeat(D.lives),GW-10,22);GX.fillStyle='#3a486a';GX.fillText('♥'.repeat(3-D.lives),GW-10-D.lives*14,22);
   const pct=D.timer/10;GX.fillStyle='#1a3a1a';GX.fillRect(10,28,GW-20,5);GX.fillStyle=pct>.5?'#00ff41':pct>.25?'#ffaa00':'#ff153f';GX.fillRect(10,28,(GW-20)*pct,5);
 }
@@ -953,7 +1035,7 @@ function snakeDraw(){
   for(let y=0;y<GH;y+=SN_CH){GX.beginPath();GX.moveTo(0,y);GX.lineTo(GW,y);GX.stroke()}
   GX.fillStyle='#ff153f';GX.shadowBlur=10;GX.shadowColor='#ff153f';GX.fillRect(SN.food.x*SN_CW+2,SN.food.y*SN_CH+2,SN_CW-4,SN_CH-4);GX.shadowBlur=0;
   SN.snake.forEach((s,i)=>{GX.fillStyle=i===0?'#00fff7':'#00cc88';GX.shadowBlur=i===0?8:0;GX.shadowColor='#00fff7';GX.fillRect(s.x*SN_CW+1,s.y*SN_CH+1,SN_CW-2,SN_CH-2);GX.shadowBlur=0});
-  GX.fillStyle='#00fff7';GX.font='bold 13px Orbitron,monospace';GX.textAlign='left';GX.textBaseline='alphabetic';GX.fillText(`SCORE: ${SN.score} / 80`,10,22);
+  GX.fillStyle='#00fff7';GX.font='bold 13px "Share Tech Mono",monospace';GX.textAlign='left';GX.textBaseline='alphabetic';GX.fillText(`SCORE: ${SN.score} / 80`,10,22);
   // progress bar
   GX.fillStyle='#1a3a1a';GX.fillRect(10,28,GW-20,5);GX.fillStyle='#00ff41';GX.fillRect(10,28,(GW-20)*(SN.score/80),5);
 }
@@ -1041,7 +1123,7 @@ function brDraw(){
   const b=BR.ball;GX.beginPath();GX.arc(b.x,b.y,b.r,0,Math.PI*2);GX.fillStyle='#fff';GX.shadowBlur=10;GX.shadowColor='#00fff7';GX.fill();GX.shadowBlur=0;
   if(!BR.launched){GX.fillStyle='#00fff760';GX.font='11px Share Tech Mono';GX.textAlign='center';GX.textBaseline='middle';GX.fillText('SPACE / TAP TO LAUNCH',GW/2,GH/2)}
   GX.shadowBlur=0;GX.textBaseline='alphabetic';
-  GX.fillStyle='#00fff7';GX.font='bold 13px Orbitron,monospace';GX.textAlign='left';GX.fillText(`BRICKS: ${BR.bricks.filter(b=>b.alive).length}`,10,22);
+  GX.fillStyle='#00fff7';GX.font='bold 13px "Share Tech Mono",monospace';GX.textAlign='left';GX.fillText(`BRICKS: ${BR.bricks.filter(b=>b.alive).length}`,10,22);
   GX.textAlign='right';GX.fillStyle='#00fff7';GX.fillText('♥'.repeat(BR.lives),GW-10,22);GX.fillStyle='#3a486a';GX.fillText('♥'.repeat(3-BR.lives),GW-10-BR.lives*14,22);
 }
 function brWin(){BR.active=false;cancelAnimationFrame(BR.raf);unlockAch('break_win');gameWin()}
@@ -1374,7 +1456,7 @@ function typerStart(){xStop();Object.assign(TY,{n:0,goal:12,left:45,typed:'',wor
  (function loop(now){if(!XG.on||currentGame!=='typer')return;const dt=Math.min((now-TY.t)/1000,.1);TY.t=now;TY.left-=dt;TY.bad=Math.max(0,TY.bad-dt);
   if(TY.left<=0){lose(`typed ${TY.n}/${TY.goal}. the keyboard is not the enemy.`);return}
   GX.fillStyle='#060e06';GX.fillRect(0,0,GW,GH);GX.textBaseline='alphabetic';
-  GX.fillStyle='#00fff7';GX.font='bold 13px Orbitron,monospace';GX.textAlign='left';GX.fillText(`WORDS ${TY.n} / ${TY.goal}`,10,22);GX.textAlign='right';GX.fillText(Math.ceil(TY.left)+'s',GW-10,22);
+  GX.fillStyle='#00fff7';GX.font='bold 13px "Share Tech Mono",monospace';GX.textAlign='left';GX.fillText(`WORDS ${TY.n} / ${TY.goal}`,10,22);GX.textAlign='right';GX.fillText(Math.ceil(TY.left)+'s',GW-10,22);
   GX.fillStyle='#1a3a1a';GX.fillRect(10,28,GW-20,5);GX.fillStyle=TY.left>15?'#00ff41':'#ff153f';GX.fillRect(10,28,(GW-20)*TY.left/45,5);
   GX.font='bold 34px Share Tech Mono,monospace';GX.textAlign='left';const w=GX.measureText(TY.word).width,x0=(GW-w)/2;
   GX.fillStyle=TY.bad>0?'#ff153f':'#3a486a';GX.fillText(TY.word,x0,GH/2);GX.fillStyle='#00fff7';GX.fillText(TY.typed,x0,GH/2);
@@ -1385,7 +1467,7 @@ document.addEventListener('keydown',e=>{if(currentGame!=='typer'||!XG.on||e.ctrl
 const K8=['竜','怠','龍','宴','煙','茶','鍵','諜'],M={};
 function memStart(){xStop();Object.assign(M,{d:[...K8,...K8].sort(()=>Math.random()-.5),up:new Set(),done:new Set(),moves:0,lock:false,max:24});XG.on=true;mDraw()}
 function mDraw(){GX.fillStyle='#060e06';GX.fillRect(0,0,GW,GH);GX.textBaseline='middle';
- GX.fillStyle='#00fff7';GX.font='bold 13px Orbitron,monospace';GX.textAlign='left';GX.fillText(`MOVES ${M.moves} / ${M.max}`,10,22);GX.textAlign='right';GX.fillText(`PAIRS ${M.done.size/2} / 8`,GW-10,22);
+ GX.fillStyle='#00fff7';GX.font='bold 13px "Share Tech Mono",monospace';GX.textAlign='left';GX.fillText(`MOVES ${M.moves} / ${M.max}`,10,22);GX.textAlign='right';GX.fillText(`PAIRS ${M.done.size/2} / 8`,GW-10,22);
  GX.textAlign='center';M.d.forEach((k,i)=>{const x=10+(i%4)*80,y=70+Math.floor(i/4)*80,on=M.up.has(i)||M.done.has(i);
   GX.strokeStyle=M.done.has(i)?'#00ff41':on?'#00fff7':'#3a486a';GX.lineWidth=2;GX.strokeRect(x+4,y+4,72,72);
   GX.fillStyle=on?'#c8e6f0':'#3a486a';GX.font=on?'38px serif':'22px Share Tech Mono,monospace';GX.fillText(on?k:'?',x+40,y+42)});GX.textBaseline='alphabetic'}
@@ -1400,7 +1482,7 @@ const _sel=selectGame,_res=restartCurrent,_show=showSelectScreen,_close=closeGam
 const lbl=t=>{document.querySelector('#game-lore-screen .gs-btn').textContent=t};
 selectGame=function(t){xStop();if(NEW[t]){hideAllScreens();currentGame=t;q('game-sub').textContent=NEW[t];t==='typer'?typerStart():memStart()}else{lbl('[ CLAIM PRIZE → ]');_sel(t)}};
 restartCurrent=function(){if(NEW[currentGame]){hideAllScreens();selectGame(currentGame)}else _res()};
-showSelectScreen=function(){xStop();_show()};closeGame=function(){xStop();_close()};
+showSelectScreen=function(){xStop();_show();q('game-sub').textContent='PICK ONE · ESC TO CLOSE'};closeGame=function(){xStop();_close()};
 proceedToWin=function(){if(NEW[currentGame]){hideAllScreens();showSelectScreen()}else _pw()};
 
 // ---- small achievement hooks
@@ -1430,6 +1512,44 @@ T0.decrypt=a=>{if(!a)return'usage: decrypt <password>';nvDecrypt(a.trim()).then(
 T0.night=()=>{if(!NVP)return'night.enc: PBKDF2-SHA256, 600000 rounds, AES-256-GCM. 589 bytes of nothing you can read.\npassword: the three vault answers, in order, joined by hyphens.\ncrack it: decrypt <password>';
  const on=document.body.classList.toggle('night');Object.entries(NVP.theme).forEach(([k,v])=>on?document.body.style.setProperty(k,v):document.body.style.removeProperty(k));return on?'night mode on. goodnight.':'night mode off.'};
 try{const sp=localStorage.getItem('xnp');if(sp)nvDecrypt(sp).then(p=>{NVP=p}).catch(()=>{})}catch(e){}
+
+
+// ---- style panel: themes + cursor skins (saved in this browser only)
+ACHIEVEMENTS.push({id:'stylist',icon:'衣',name:'STYLIST',desc:'Change the theme'},{id:'allthemes',icon:'虹',name:'WARDROBE',desc:'Try every theme'},{id:'cursor_swap',icon:'針',name:'POINTER SWAP',desc:'Pick a different cursor'},{id:'cursor_custom',icon:'我',name:'YOUR OWN POINTER',desc:'Make a custom cursor'},{id:'gallery',icon:'絵',name:'GALLERY VISIT',desc:'Look at the art section'});
+const THEMES=[['neon','Neon','#00fff7','#182433'],['sakura','Sakura','#ff9ec7','#2a1a24'],['amber','Amber','#ffb000','#1a1205'],['ice','Ice','#7fd8ff','#0d1b26'],['paper','Paper','#0a6b6b','#f2efe8'],['mono','Mono','#eaeaea','#111111']];
+const CURS=[['ring','Ring','◌','↝'],['dot','Dot','•','◉'],['cross','Cross','+','✛'],['ryu','Dragon','龍','竜'],['img:reticle','Reticle'],['img:null','Null'],['img:segfault','Segfault'],['img:git','Git graph'],['img:roulette','Roulette'],['img:dragon','Sleepy'],['system','System']];
+let S={theme:'neon',cur:'ring',txt:'',up:'',size:40,trail:true};
+try{Object.assign(S,JSON.parse(localStorage.getItem('xs')||'{}'))}catch(e){}
+const seen=new Set(),saveS=()=>{try{localStorage.setItem('xs',JSON.stringify(S))}catch(e){}};
+function markSel(){document.querySelectorAll('#sp-themes button').forEach(b=>b.classList.toggle('sel',b.dataset.k===S.theme));document.querySelectorAll('#sp-cursors button').forEach(b=>b.classList.toggle('sel',b.dataset.k===S.cur))}
+function applyTheme(t,user){S.theme=t;document.documentElement.dataset.theme=t==='neon'?'':t;if(user){seen.add(t);unlockAch('stylist');if(seen.size>=THEMES.length)unlockAch('allthemes')}markSel();saveS()}
+function applyCursor(user){const c=q('cursor');document.body.classList.toggle('sys-cursor',S.cur==='system');c.classList.remove('img');c.style.backgroundImage='';c.style.setProperty('--ct',(S.size*.75)+'px');c.style.setProperty('--cs',S.size+'px');
+ const d=CURS.find(x=>x[0]===S.cur);
+ if(S.cur.startsWith('img:')||S.cur==='upload'){c.classList.add('img');c.style.backgroundImage='url("'+(S.cur==='upload'?S.up:'assets/ring-'+S.cur.slice(4)+'.webp')+'")';window.xCurGlyph='';window.xCurHover='';c.textContent=''}
+ else if(S.cur==='txt'){window.xCurGlyph=S.txt||'◌';window.xCurHover=window.xCurGlyph;c.textContent=window.xCurGlyph}
+ else if(d&&d[2]){window.xCurGlyph=d[2];window.xCurHover=d[3];c.textContent=d[2]}
+ window.xNoTrail=!S.trail;markSel();saveS();if(user&&S.cur!=='ring')unlockAch('cursor_swap')}
+const sb=document.createElement('button');sb.id='style-btn';sb.className='clickable';sb.textContent='STYLE';
+const sp=document.createElement('div');sp.id='style-panel';
+sp.innerHTML='<div class="sp-h">THEME</div><div class="sp-grid" id="sp-themes"></div><div class="sp-cur"><div class="sp-h">CURSOR</div><div class="sp-grid" id="sp-cursors"></div><div class="sp-row"><span>your own</span><input type="text" id="sp-char" maxlength="2" placeholder="龍" aria-label="custom cursor character"><label class="sp-file clickable">upload<input type="file" id="sp-file" accept="image/*" hidden></label></div><div class="sp-row"><span>size</span><input type="range" id="sp-size" min="16" max="80" aria-label="cursor size"></div><div class="sp-row"><label><input type="checkbox" id="sp-trail"> trail</label></div></div><div class="sp-row"><span>saved in this browser</span><button id="sp-reset" class="clickable">reset</button></div>';
+document.body.append(sb,sp);
+THEMES.forEach(t=>{const b=document.createElement('button');b.className='clickable';b.dataset.k=t[0];b.style.setProperty('--c1',t[2]);b.style.setProperty('--c2',t[3]);b.innerHTML='<i></i>'+t[1];b.onclick=()=>applyTheme(t[0],true);q('sp-themes').appendChild(b)});
+CURS.forEach(c=>{const b=document.createElement('button');b.className='clickable';b.dataset.k=c[0];b.textContent=c[1];b.onclick=()=>{S.cur=c[0];applyCursor(true)};q('sp-cursors').appendChild(b)});
+sb.onclick=()=>sp.classList.toggle('show');
+q('sp-size').value=S.size;q('sp-trail').checked=S.trail;
+q('sp-size').oninput=e=>{S.size=+e.target.value;applyCursor()};
+q('sp-trail').onchange=e=>{S.trail=e.target.checked;applyCursor()};
+q('sp-char').oninput=e=>{S.txt=[...e.target.value].slice(0,2).join('');if(S.txt){S.cur='txt';applyCursor(true);unlockAch('cursor_custom')}};
+q('sp-file').onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>2e6){toast('!','image too big, max 2 MB','up_big');return}
+ const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,96/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.max(1,im.width*k|0);cv.height=Math.max(1,im.height*k|0);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);S.up=cv.toDataURL('image/png');S.cur='upload';applyCursor(true);unlockAch('cursor_custom')};im.src=r.result};r.readAsDataURL(f)};
+q('sp-reset').onclick=()=>{S={theme:'neon',cur:'ring',txt:'',up:'',size:40,trail:true};q('sp-size').value=40;q('sp-trail').checked=true;applyTheme('neon');applyCursor()};
+T0.theme=a=>{const n=(a||'').trim().toLowerCase();if(!n)return'themes: '+THEMES.map(t=>t[0]).join(', ')+'\nusage: theme <name>';if(!THEMES.some(t=>t[0]===n))return'no such theme. try: '+THEMES.map(t=>t[0]).join(', ');applyTheme(n,true);return'theme: '+n};
+T0.cursor=a=>{const n=(a||'').trim();if(!n)return'cursors: '+CURS.map(c=>c[0].replace('img:','')).join(', ')+'\nor any 1-2 characters: cursor 龍\nor use the STYLE button to upload your own image';
+ const hit=CURS.find(c=>c[0]===n.toLowerCase()||c[0]==='img:'+n.toLowerCase());if(hit){S.cur=hit[0];applyCursor(true);return'cursor: '+hit[1]}
+ S.txt=[...n].slice(0,2).join('');S.cur='txt';applyCursor(true);unlockAch('cursor_custom');return'cursor: '+S.txt};
+applyTheme(S.theme);applyCursor();
+setInterval(()=>{window.xAcc=getComputedStyle(document.body).getPropertyValue('--accent').trim()||'#00fff7'},400);
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)unlockAch('gallery')}),{threshold:.4}).observe(q('art'));
 
 window.xDbg={TY,M};
 })();
