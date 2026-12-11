@@ -382,6 +382,14 @@ html[data-theme="gold"]{--bg:#14110a;--panel:#1f1a0e;--panel2:#0e0c06;--accent:#
 body.sys-cursor a,body.sys-cursor button,body.sys-cursor .clickable,body.sys-cursor [onclick],body.sys-cursor label{cursor:pointer!important}
 body.sys-cursor.sys-wait,body.sys-cursor.sys-wait *{cursor:progress!important}
 .sp-row button.sel{border-color:var(--accent);color:var(--accent)}
+.case{display:grid;grid-template-columns:1.25fr 1fr;gap:3rem;align-items:start}
+.case-text p{max-width:62ch;margin-bottom:1rem;font-size:.85rem;line-height:1.85;color:var(--text)}
+.case-text code,.art-note code{color:var(--accent);background:var(--panel2);padding:.05rem .35rem}
+.case-spec,.skill-list{margin:0}
+.case-spec .row,.skill-list .row{display:grid;grid-template-columns:9rem 1fr;gap:1rem;padding:.65rem 0;border-top:1px solid var(--mid);font-size:.78rem}
+.skill-list .row{grid-template-columns:15rem 1fr}
+.case-spec dt,.skill-list dt{color:var(--accent)}.case-spec dd,.skill-list dd{margin:0;color:var(--dim);line-height:1.6}
+@media(max-width:760px){.case{grid-template-columns:1fr;gap:1.5rem}.case-spec .row,.skill-list .row{grid-template-columns:1fr;gap:.2rem}}
 </style>
 </head>
 <body>
@@ -502,7 +510,7 @@ body.sys-cursor.sys-wait,body.sys-cursor.sys-wait *{cursor:progress!important}
 <div id="quiz-overlay">
   <div id="quiz-header">// THE DRAGON'S FINAL TEST //</div>
   <div id="quiz-disclaimer">I hate new brainrot. This is REAL internet.<br>Old school or get out. Also follow me for ragebait tips.</div>
-  <div id="quiz-counter">QUESTION 1 / 8</div>
+  <div id="quiz-counter">QUESTION 1 / 12</div>
   <div id="quiz-q">What is 9 + 10?</div>
   <div class="quiz-options" id="quiz-opts"></div>
   <div id="quiz-feedback"></div>
@@ -540,6 +548,7 @@ body.sys-cursor.sys-wait,body.sys-cursor.sys-wait *{cursor:progress!important}
     <li><a href="#about"    class="clickable">About</a></li>
     <li><a href="#projects" class="clickable">Projects</a></li>
     <li><a href="#bots"     class="clickable">Bots</a></li>
+    <li><a href="#skills"   class="clickable">Skills</a></li>
     <li><a href="#art"      class="clickable">Art</a></li>
     <li><a href="#stack"    class="clickable">Stack</a></li>
     <li><a href="#gaming"   class="clickable">Gaming</a></li>
@@ -627,7 +636,7 @@ body.sys-cursor.sys-wait,body.sys-cursor.sys-wait *{cursor:progress!important}
 <section id="bots">
   <div class="section-header reveal"><span class="section-num">03 //</span><h2 class="section-title">Bots</h2><div class="section-line"></div></div>
   <div class="projects-grid">
-    <div class="project-card reveal" id="bot-nelly"><div class="project-icon">煙</div><div class="project-name">Nelly Smokes</div><div class="project-version">Discord bot</div><div class="project-desc">Virtual smokes, drinks and a vape with a real battery and juice tank. Economy, minigames, and it works in DMs and group chats. 110 custom emojis, tested end to end.</div><div class="project-badges"><span class="badge cyan">Node.js</span><span class="badge">discord.js 14</span><span class="badge">SQLite</span></div></div>
+    <div class="project-card reveal" id="bot-nelly"><div class="project-icon">煙</div><div class="project-name">Break Room</div><div class="project-version">Discord bot · project: Nelly Smokes</div><div class="project-desc">Virtual smokes, drinks and a vape with a real battery and juice tank. Economy, minigames, and it works in DMs and group chats. 110 custom emojis, tested end to end.</div><div class="project-badges"><span class="badge cyan">Node.js</span><span class="badge">discord.js 14</span><span class="badge">SQLite</span></div></div>
     <div class="project-card reveal" id="bot-banquet"><div class="project-icon">宴</div><div class="project-name">宴の給仕</div><div class="project-version">Attendant of the Dragon Banquet</div><div class="project-desc">Game and event bot. UNO with several modes, truth or dare, and a full card emoji set.</div><div class="project-badges"><span class="badge cyan">Node.js</span><span class="badge">Discord API</span></div></div>
     <div class="project-card reveal" id="bot-ryugu"><div class="project-icon">竜</div><div class="project-name">Ryugu-Bot</div><div class="project-version">Discord + Yapper</div><div class="project-desc">RPG and economy bot. Runs on Discord and is being ported to Yapper, both kept in step.</div><div class="project-badges"><span class="badge cyan">Node.js</span><span class="badge">SQLite</span><span class="badge">Web APIs</span></div></div>
     <div class="project-card reveal" id="bot-idle"><div class="project-icon">放</div><div class="project-name">Idle RPG</div><div class="project-version">Discord bot</div><div class="project-desc">An idle game that runs in chat, with its own custom emoji and asset set.</div><div class="project-badges"><span class="badge cyan">Node.js</span><span class="badge">SQLite</span></div></div>
@@ -635,14 +644,39 @@ body.sys-cursor.sys-wait,body.sys-cursor.sys-wait *{cursor:progress!important}
   </div>
 </section>
 
+<section id="case">
+  <div class="section-header reveal"><span class="section-num">04 //</span><h2 class="section-title">Case file</h2><div class="section-line"></div></div>
+  <div class="case reveal">
+    <div class="case-text">
+      <p><b>Break Room</b> is the name in Discord. The project folder is Nelly Smokes. It runs in servers and also in DMs and group chats.</p>
+      <p>The vape is the main toy. It has a real juice tank and a real battery, and the battery charges in real time while it is plugged in. Disposables and the Box Mod are cheap and blow up more often: about 1 in 1500 per hit, 15 times worse while plugged in. You lose the device and pay the hospital bill. There are 24 flavors and the premium ones cost extra.</p>
+      <p>You earn Blue Bucks with <code>/daily</code> and <code>/work</code>, beg strangers (sometimes the cops show up), and lose the rest at slots, blackjack, high or low, coinflip or a PvP cloud contest where your flavor and device add cloud power.</p>
+      <p>Under the hood: all 110 custom emojis are swapped in at one choke point, so commands keep writing normal emojis. A new feature is one file in <code>src/modules</code>, and the shop, help, leaderboard and status pick it up by themselves. A broken module stops the bot at startup and says exactly what is wrong. The admin command is registered in one private server only, and checked against an ID list on every use. <code>npm test</code> runs the lot.</p>
+    </div>
+    <dl class="case-spec">
+      <div class="row"><dt>name in Discord</dt><dd>Break Room</dd></div><div class="row"><dt>project</dt><dd>Nelly Smokes</dd></div>
+      <div class="row"><dt>stack</dt><dd>Node.js 20+, discord.js 14, SQLite</dd></div><div class="row"><dt>runs in</dt><dd>servers, DMs, group chats</dd></div>
+      <div class="row"><dt>currency</dt><dd>Blue Bucks (BB)</dd></div><div class="row"><dt>devices</dt><dd>Disposable, Pod Vape, Box Mod</dd></div>
+      <div class="row"><dt>flavors</dt><dd>24</dd></div><div class="row"><dt>blow-up odds</dt><dd>about 1 in 1500 a hit</dd></div>
+      <div class="row"><dt>games</dt><dd>coinflip, slots, blackjack, high or low, cloud contest</dd></div><div class="row"><dt>custom emojis</dt><dd>110</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-header reveal"><span class="section-num">05 //</span><h2 class="section-title">Skills</h2><div class="section-line"></div></div>
+  <p class="art-note reveal">Eleven Claude skill files I wrote and use. They live in one zip that is locked. Press ~ and type <code>vault</code> if you want it.</p>
+  <dl class="skill-list reveal"><div class="row"><dt>tearyu-appsec-allinone</dt><dd>Security assessment across mobile, web/API and desktop in one playbook, for apps that span platforms.</dd></div><div class="row"><dt>tearyu-bughunter</dt><dd>Finding and triaging real bugs in source: multi-agent audit, static analysis for C/C++ and Rust, fuzzing.</dd></div><div class="row"><dt>tearyu-desktop-security</dt><dd>Authorized assessment of Windows, macOS and Linux binaries, Electron apps and background services.</dd></div><div class="row"><dt>tearyu-discord-bot-building</dt><dd>The playbook for building and maintaining Discord bots, from lessons learned on real ones.</dd></div><div class="row"><dt>tearyu-humanizer</dt><dd>Strips AI texture from writing and rewrites it in a human voice, in the tone you pick.</dd></div><div class="row"><dt>tearyu-mobile-security</dt><dd>APK and IPA assessment, reverse engineering, secrets hunting and runtime analysis.</dd></div><div class="row"><dt>tearyu-modport</dt><dd>Skyrim plugin porting from LE to SE, ESL flagging, raw ESP/ESM edits and FOMOD packaging.</dd></div><div class="row"><dt>tearyu-roblox-clothing-forge</dt><dd>Upload-ready Roblox classic clothing PNGs with a mannequin preview and a validator.</dd></div><div class="row"><dt>tearyu-webapp-security</dt><dd>Authorized web app and API assessment: ZAP, Nuclei, sqlmap, ffuf, Semgrep and a recon chain.</dd></div><div class="row"><dt>tearyu-yapper-art-studio</dt><dd>Yapper avatar decorations and profile effects, drawn in code under the upload cap.</dd></div><div class="row"><dt>tearyu-yapper-bot-building</dt><dd>The playbook for building, porting and testing bots for Yapin' and Yapper.</dd></div></dl>
+</section>
+
 <section id="art">
-  <div class="section-header reveal"><span class="section-num">04 //</span><h2 class="section-title">Art</h2><div class="section-line"></div></div>
+  <div class="section-header reveal"><span class="section-num">06 //</span><h2 class="section-title">Art</h2><div class="section-line"></div></div>
   <p class="art-note reveal">Avatar decorations for Yapper, drawn in code with Python and Pillow and kept under the 2 MB upload cap. The red dragon at the top of the page is the emblem.</p>
   <div class="art-grid reveal"><figure><img src="assets/ring-reticle.webp" alt="Thin red ring with corner brackets and a crosshair" loading="lazy"><figcaption>reticle</figcaption></figure><figure><img src="assets/ring-null.webp" alt="Red ring with a gap and an error: null label" loading="lazy"><figcaption>null error</figcaption></figure><figure><img src="assets/ring-segfault.webp" alt="Red ring with SEGFAULT lettering and hex addresses" loading="lazy"><figcaption>segfault</figcaption></figure><figure><img src="assets/ring-git.webp" alt="Red ring drawn as a git branch graph with commit nodes" loading="lazy"><figcaption>git graph</figcaption></figure><figure><img src="assets/ring-roulette.webp" alt="Casino roulette wheel as an avatar ring" loading="lazy"><figcaption>roulette royale</figcaption></figure><figure><img src="assets/ring-dragon.webp" alt="Red dragon curled around the ring, asleep, with zzz" loading="lazy"><figcaption>sleepy dragon</figcaption></figure></div>
 </section>
 
 <section id="now">
-  <div class="section-header reveal"><span class="section-num">05 //</span><h2 class="section-title">Now</h2><div class="section-line"></div></div>
+  <div class="section-header reveal"><span class="section-num">07 //</span><h2 class="section-title">Now</h2><div class="section-line"></div></div>
   <ul class="now-list reveal">
     <li><span>porting</span>Ryugu-Bot to Yapper, keeping the Discord version in step</li>
     <li><span>rebuilding</span>Maid Cafe for Yapin' on a database shared with the Discord one</li>
@@ -652,7 +686,7 @@ body.sys-cursor.sys-wait,body.sys-cursor.sys-wait *{cursor:progress!important}
 </section>
 
 <section id="stack">
-  <div class="section-header reveal"><span class="section-num">06 //</span><h2 class="section-title">Stack</h2><div class="section-line"></div></div>
+  <div class="section-header reveal"><span class="section-num">08 //</span><h2 class="section-title">Stack</h2><div class="section-line"></div></div>
   <div class="stack-grid reveal">
     <div class="stack-group">
       <div class="stack-group-title">// Comfortable With</div>
@@ -668,7 +702,7 @@ body.sys-cursor.sys-wait,body.sys-cursor.sys-wait *{cursor:progress!important}
 </section>
 
 <section id="gaming">
-  <div class="section-header reveal"><span class="section-num">07 //</span><h2 class="section-title">Gaming IDs</h2><div class="section-line"></div></div>
+  <div class="section-header reveal"><span class="section-num">09 //</span><h2 class="section-title">Gaming IDs</h2><div class="section-line"></div></div>
   <div class="gaming-grid">
     <div class="game-card reveal">
       <div class="game-header"><div class="game-icon">ML</div><div><div class="game-title">Mobile Legends</div><div class="game-subtitle">Bang Bang · Roam Main</div></div></div>
@@ -709,7 +743,7 @@ body.sys-cursor.sys-wait,body.sys-cursor.sys-wait *{cursor:progress!important}
 </section>
 
 <section id="contact">
-  <div class="section-header reveal"><span class="section-num">08 //</span><h2 class="section-title">Find Me</h2><div class="section-line"></div></div>
+  <div class="section-header reveal"><span class="section-num">10 //</span><h2 class="section-title">Find Me</h2><div class="section-line"></div></div>
   <div class="socials-grid reveal">
     <a href="https://github.com/The-Lazy-Dragon" target="_blank" rel="noopener" class="social-card clickable"><div class="social-icon">GH</div><div><div class="social-label">GitHub</div><div class="social-handle">@The-Lazy-Dragon</div></div></a>
     <a href="https://discord.com/users/1510613368866865244" target="_blank" class="social-card clickable" rel="noopener"><div class="social-icon">DC</div><div><div class="social-label">Discord</div><div class="social-handle">slept.dae</div></div></a>
@@ -1602,6 +1636,21 @@ new MutationObserver(()=>document.body.classList.toggle('sys-wait',q('cursor').c
 applyTheme(S.theme);applyCursor();
 setInterval(()=>{const cs=getComputedStyle(document.body);window.xAcc=cs.getPropertyValue('--accent').trim()||'#00fff7';window.xDng=cs.getPropertyValue('--danger').trim()||'#ff153f'},400);
 new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)unlockAch('gallery')}),{threshold:.4}).observe(q('art'));
+
+
+// ---- pass 8: more content
+ACHIEVEMENTS.push({id:'casefile',icon:'案',name:'CASE CLOSED',desc:'Read the Break Room case file'},{id:'skillshelf',icon:'棚',name:'BOOKWORM',desc:'Browse the skills index'},{id:'archivist',icon:'史',name:'ARCHIVIST',desc:'Read the changelog'},{id:'nerd',icon:'数',name:'NUMBERS GUY',desc:'Run the stats command'},{id:'breaker',icon:'休',name:'ON BREAK',desc:'Visit the break room in the terminal'});
+MAP.changelog='archivist';MAP.stats='nerd';MAP.breakroom='breaker';
+MEME_QS.push(
+ {q:'Nyan Cat has a body made of a what?',opts:['Waffle','Pop-Tart','Pizza slice','Toast'],ans:1,note:'A Pop-Tart. Rainbow trail included.'},
+ {q:'Keyboard Cat is also known as ___',opts:['Felix','Tom','Fatso','Garfield'],ans:2,note:'Fatso. Play him off.'},
+ {q:'"Press F to pay respects" comes from which game?',opts:['Halo 5','Titanfall','CoD: Advanced Warfare','Battlefield 4'],ans:2,note:'Call of Duty: Advanced Warfare. The funeral scene.'},
+ {q:'The Doge meme is which dog breed?',opts:['Akita','Shiba Inu','Corgi','Husky'],ans:1,note:'Shiba Inu. Such breed. Much wow.'});
+T0.changelog=()=>'v3  themes, cursors, trails, case file, skills index\nv2  vault, night vault, code typer, kanji match, bots\nv1  one file, three games, a prize that is not a prize';
+T0.stats=()=>`${5} games · ${THEMES.length} themes · ${CURS.length-1} cursors · ${FX.length-1} trails · ${ACHIEVEMENTS.length} achievements · ${Object.keys(T0).length} terminal commands`;
+T0.breakroom=()=>'<span style="color:#e8b85b">Break Room</span> (project: Nelly Smokes)\nvape with a real battery and juice tank, 24 flavors, drinks, smokes,\nan economy in Blue Bucks, 5 games, 110 custom emojis.\nworks in servers, DMs and group chats.\nscroll to the case file on the page for the details.';
+T0.bots=()=>'Break Room (Nelly Smokes)\n宴の給仕 (Attendant of the Dragon Banquet)\nRyugu-Bot\nIdle RPG\nMaid Cafe\nAgent 007 (the big one)';
+['case','skills'].forEach(id=>{const el=q(id);if(el)new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)unlockAch(id==='case'?'casefile':'skillshelf')}),{threshold:.3}).observe(el)});
 
 window.xDbg={TY,M};
 })();
