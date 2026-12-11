@@ -367,6 +367,21 @@ html[data-theme="gold"]{--bg:#14110a;--panel:#1f1a0e;--panel2:#0e0c06;--accent:#
 .sp-grid.c4{grid-template-columns:repeat(4,1fr)}.sp-grid.c4 button{padding:.3rem .1rem;font-size:.52rem;min-height:3rem;justify-content:center}
 .sp-grid.c4 img{width:1.6rem;height:1.6rem;object-fit:contain}.sp-grid.c4 b{font:400 1.2rem/1.6rem 'Noto Sans JP',serif}
 #cursor.img.px{image-rendering:pixelated}
+/* cursor: hotspot-aware, same press/hover/loading feel for every skin */
+#cursor{transform:translate(var(--tx,-50%),var(--ty,-50%));transform-origin:calc(var(--hx,.5)*100%) calc(var(--hy,.5)*100%);transition:transform .12s ease,opacity .15s,color .15s,filter .15s}
+#cursor.hovering{transform:translate(var(--tx,-50%),var(--ty,-50%)) scale(1.18);font-size:var(--ct,30px)}
+#cursor.clicking{transform:translate(var(--tx,-50%),var(--ty,-50%)) scale(.78);filter:brightness(1.35);font-size:var(--ct,30px)}
+#cursor.img.hovering{transform:translate(var(--tx,-50%),var(--ty,-50%)) scale(1.25)}
+#cursor.img.clicking{transform:translate(var(--tx,-50%),var(--ty,-50%)) scale(.8)}
+@keyframes cursorLoad{0%,100%{opacity:1}50%{opacity:.35}}
+#cursor::before,#cursor::after{content:'';position:absolute;left:calc(var(--hx,.5)*100%);top:calc(var(--hy,.5)*100%);width:calc(var(--cs,40px)*.9);height:calc(var(--cs,40px)*.9);border-radius:50%;pointer-events:none;opacity:0;transform:translate(-50%,-50%)}
+#cursor.loading-state::before{opacity:.95;border:2px dashed var(--accent);animation:curSpin .8s linear infinite}
+#cursor.rip::after{border:2px solid var(--accent);animation:curRip .45s ease-out}
+@keyframes curSpin{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes curRip{from{opacity:.9;transform:translate(-50%,-50%) scale(.3)}to{opacity:0;transform:translate(-50%,-50%) scale(1.8)}}
+body.sys-cursor a,body.sys-cursor button,body.sys-cursor .clickable,body.sys-cursor [onclick],body.sys-cursor label{cursor:pointer!important}
+body.sys-cursor.sys-wait,body.sys-cursor.sys-wait *{cursor:progress!important}
+.sp-row button.sel{border-color:var(--accent);color:var(--accent)}
 </style>
 </head>
 <body>
@@ -1509,16 +1524,16 @@ async function dec(d,pw){const M=d.slice(0,8);let o=8;const sl=d[o++],salt=d.sli
  const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:it},km,{name:'AES-GCM',length:256},false,['decrypt']);
  return crypto.subtle.decrypt({name:'AES-GCM',iv:nonce,additionalData:M},key,d.slice(o))}
 const nvDecrypt=pw=>dec(Uint8Array.from(atob(NV),c=>c.charCodeAt(0)),pw).then(b=>JSON.parse(new TextDecoder().decode(b)));
-async function getSkills(){if(!isOpen())return;toast('..','decrypting 27 MB, hang on','dl_start');
+async function getSkills(){if(!isOpen())return;toast('..','decrypting 27 MB, hang on','dl_start');q('cursor').classList.add('loading-state');
  try{const bufs=[];for(const n of [1,2,3]){const r=await fetch('Tearyu-skill-files.part'+n);if(!r.ok)throw 0;bufs.push(new Uint8Array(await r.arrayBuffer()))}
   const all=new Uint8Array(bufs.reduce((s,x)=>s+x.length,0));let o=0;bufs.forEach(x=>{all.set(x,o);o+=x.length});const pt=await dec(all,ANS.join('+'));
   const u=URL.createObjectURL(new Blob([pt],{type:'application/zip'})),l=document.createElement('a');l.href=u;l.download='Tearyu-skill-files.zip';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),8000);
-  unlockAch('dl');toast('OK','skill files decrypted','dl_ok')}catch(e){toast('!','could not decrypt. are Tearyu-skill-files.part1-3 next to index.html?','dl_err')}}
+  unlockAch('dl');toast('OK','skill files decrypted','dl_ok')}catch(e){toast('!','could not decrypt. are Tearyu-skill-files.part1-3 next to index.html?','dl_err')}finally{q('cursor').classList.remove('loading-state')}}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-getskills]');if(t){e.preventDefault();getSkills()}});
 const say=h=>{const out=q('term-output');out.innerHTML+=`<div style="margin-bottom:.5rem;white-space:pre-line">${h}</div>`;out.scrollTop=out.scrollHeight};
 ACHIEVEMENTS.push({id:'night_found',icon:'夜',name:'AFTER DARK',desc:'Find the night vault'},{id:'night_cracked',icon:'月',name:'MOONLIT',desc:'Decrypt the night vault'});
 MAP.night='night_found';
-T0.decrypt=a=>{if(!a)return'usage: decrypt <password>';nvDecrypt(a.trim()).then(p=>{NVP=p;try{localStorage.setItem('xnp',a.trim())}catch(e){}unlockAch('night_cracked');spawnBurst(innerWidth/2,innerHeight/2,['#c8b6ff','#ff6b9a']);say('<span style="color:#c8b6ff">'+xEsc(p.title)+'</span>\n'+xEsc(p.msg))}).catch(()=>say('decryption failed. the GCM tag check is the only check: there is no hash to crack, only the password.'));return'deriving key (600000 rounds)...'};
+T0.decrypt=a=>{if(!a)return'usage: decrypt <password>';q('cursor').classList.add('loading-state');nvDecrypt(a.trim()).then(p=>{q('cursor').classList.remove('loading-state');NVP=p;try{localStorage.setItem('xnp',a.trim())}catch(e){}unlockAch('night_cracked');spawnBurst(innerWidth/2,innerHeight/2,['#c8b6ff','#ff6b9a']);say('<span style="color:#c8b6ff">'+xEsc(p.title)+'</span>\n'+xEsc(p.msg))}).catch(()=>{q('cursor').classList.remove('loading-state');say('decryption failed. the GCM tag check is the only check: there is no hash to crack, only the password.')});return'deriving key (600000 rounds)...'};
 T0.night=()=>{if(!NVP)return'night.enc: PBKDF2-SHA256, 600000 rounds, AES-256-GCM. 589 bytes of nothing you can read.\npassword: the three vault answers, in order, joined by hyphens.\ncrack it: decrypt <password>';
  const on=document.body.classList.toggle('night');Object.entries(NVP.theme).forEach(([k,v])=>on?document.body.style.setProperty(k,v):document.body.style.removeProperty(k));return on?'night mode on. goodnight.':'night mode off.'};
 try{const sp=localStorage.getItem('xnp');if(sp)nvDecrypt(sp).then(p=>{NVP=p}).catch(()=>{})}catch(e){}
@@ -1529,13 +1544,13 @@ ACHIEVEMENTS.push({id:'redwine',icon:'血',name:'SEEING RED',desc:'Try a red the
 const THEMES=[['neon','Neon','#00fff7','#182433'],['crimson','Crimson','#ff153f','#170609'],['blood','Blood','#d4081f','#0a0000'],['oxblood','Oxblood','#c13a50','#1a0a0c'],['ember','Ember','#ff6a1a','#140a05'],['sakura','Sakura','#ff9ec7','#2a1a24'],['amber','Amber','#ffb000','#1a1205'],['gold','Gold','#e8b85b','#14110a'],['ice','Ice','#7fd8ff','#0d1b26'],['void','Void','#a78bfa','#0e0a1a'],['toxic','Toxic','#7dff4a','#08120a'],['paper','Paper','#0a6b6b','#f2efe8'],['mono','Mono','#eaeaea','#111111']];
 const CURS=[['ring','Ring','◌','↝'],['dot','Dot','•','◉'],['cross','Cross','+','✛'],['ryu','Dragon','龍','竜'],['blood','Blood','血','血'],['flame','Flame','炎','炎'],['zzz','Sleep','眠','眠'],['moon','Moon','☾','☾'],['img:ring-reticle','Reticle'],['img:ring-null','Null'],['img:ring-segfault','Segfault'],['img:ring-git','Git'],['img:ring-roulette','Roulette'],['img:ring-dragon','Sleepy'],['img:cur-drop','Drop'],['img:cur-blade','Blade'],['img:cur-eye','Eye'],['img:cur-shuriken','Shuriken'],['img:cur-flame','Fire'],['img:cur-moon','Crescent'],['img:cur-pixel','Pixel'],['system','System']];
 const FX=[['off','Off'],['dots','Dots'],['comet','Comet'],['sparks','Sparks'],['embers','Embers'],['blood','Blood'],['pixels','Pixels'],['kanji','Kanji']];
-let S={theme:'neon',cur:'ring',txt:'',up:'',size:40,fx:'dots'};
+let S={theme:'neon',cur:'ring',txt:'',up:'',size:40,fx:'dots',hot:'c'};
 try{Object.assign(S,JSON.parse(localStorage.getItem('xs')||'{}'))}catch(e){}
 if(S.trail===false)S.fx='off';delete S.trail;
 const seen=new Set(),saveS=()=>{try{localStorage.setItem('xs',JSON.stringify(S))}catch(e){}};
-function markSel(){document.querySelectorAll('#sp-themes button').forEach(b=>b.classList.toggle('sel',b.dataset.k===S.theme));document.querySelectorAll('#sp-cursors button').forEach(b=>b.classList.toggle('sel',b.dataset.k===S.cur));document.querySelectorAll('#sp-fx button').forEach(b=>b.classList.toggle('sel',b.dataset.k===S.fx))}
+function markSel(){document.querySelectorAll('#sp-themes button').forEach(b=>b.classList.toggle('sel',b.dataset.k===S.theme));document.querySelectorAll('#sp-cursors button').forEach(b=>b.classList.toggle('sel',b.dataset.k===S.cur));document.querySelectorAll('#sp-fx button').forEach(b=>b.classList.toggle('sel',b.dataset.k===S.fx));[['sp-hc','c'],['sp-ht','tl']].forEach(([i,v])=>{const e=q(i);if(e)e.classList.toggle('sel',S.hot===v)})}
 function applyTheme(t,user){if(user){if(matrixActive)toggleKonami();if(dragonMode)toggleDragonTheme()}S.theme=t;document.documentElement.dataset.theme=t==='neon'?'':t;if(user){seen.add(t);unlockAch('stylist');if(['crimson','blood','oxblood'].includes(t))unlockAch('redwine');if(seen.size>=THEMES.length)unlockAch('allthemes')}markSel();saveS()}
-function applyCursor(user){const c=q('cursor');document.body.classList.toggle('sys-cursor',S.cur==='system');c.classList.remove('img','px');c.style.backgroundImage='';c.style.setProperty('--ct',(S.size*.75)+'px');c.style.setProperty('--cs',S.size+'px');
+function applyCursor(user){const c=q('cursor');document.body.classList.toggle('sys-cursor',S.cur==='system');c.classList.remove('img','px');c.style.backgroundImage='';c.style.setProperty('--ct',(S.size*.75)+'px');c.style.setProperty('--cs',S.size+'px');const HOT={'img:cur-blade':[.807,.193],'img:cur-drop':[.503,.078],'img:cur-flame':[.547,.203],'img:cur-pixel':[.214,.089]};const hs=(S.cur==='upload'||S.cur==='txt')?(S.hot==='tl'?[.06,.06]:[.5,.5]):(HOT[S.cur]||[.5,.5]);c.style.setProperty('--hx',hs[0]);c.style.setProperty('--hy',hs[1]);c.style.setProperty('--tx',(-hs[0]*100)+'%');c.style.setProperty('--ty',(-hs[1]*100)+'%');
  const d=CURS.find(x=>x[0]===S.cur);
  if(S.cur.startsWith('img:')||S.cur==='upload'){c.classList.add('img');c.style.backgroundImage='url("'+(S.cur==='upload'?S.up:'assets/'+(S.cur.slice(4).includes('-')?S.cur.slice(4):'ring-'+S.cur.slice(4))+'.webp')+'")';c.classList.toggle('px',S.cur==='img:cur-pixel');window.xCurGlyph='';window.xCurHover='';c.textContent=''}
  else if(S.cur==='txt'){window.xCurGlyph=S.txt||'◌';window.xCurHover=window.xCurGlyph;c.textContent=window.xCurGlyph}
@@ -1543,18 +1558,19 @@ function applyCursor(user){const c=q('cursor');document.body.classList.toggle('s
  window.xNoTrail=S.fx==='off';window.xGap=S.fx==='comet'?16:S.fx==='off'?40:26;markSel();saveS();if(user&&S.cur!=='ring')unlockAch('cursor_swap')}
 const sb=document.createElement('button');sb.id='style-btn';sb.className='clickable';sb.textContent='STYLE';
 const sp=document.createElement('div');sp.id='style-panel';
-sp.innerHTML='<div class="sp-h">THEME</div><div class="sp-grid" id="sp-themes"></div><div class="sp-cur"><div class="sp-h">CURSOR</div><div class="sp-grid c4" id="sp-cursors"></div><div class="sp-row"><span>your own</span><input type="text" id="sp-char" maxlength="2" placeholder="龍" aria-label="custom cursor character"><label class="sp-file clickable">upload<input type="file" id="sp-file" accept="image/*" hidden></label></div><div class="sp-row"><span>size</span><input type="range" id="sp-size" min="16" max="80" aria-label="cursor size"></div><div class="sp-h">TRAIL</div><div class="sp-grid c4" id="sp-fx"></div></div><div class="sp-row"><span>saved in this browser</span><button id="sp-reset" class="clickable">reset</button></div>';
+sp.innerHTML='<div class="sp-h">THEME</div><div class="sp-grid" id="sp-themes"></div><div class="sp-cur"><div class="sp-h">CURSOR</div><div class="sp-grid c4" id="sp-cursors"></div><div class="sp-row"><span>your own</span><input type="text" id="sp-char" maxlength="2" placeholder="龍" aria-label="custom cursor character"><label class="sp-file clickable">upload<input type="file" id="sp-file" accept="image/*" hidden></label></div><div class="sp-row"><span>size</span><input type="range" id="sp-size" min="16" max="80" aria-label="cursor size"></div><div class="sp-row"><span>tip of your own</span><span><button id="sp-hc" class="clickable">center</button> <button id="sp-ht" class="clickable">top-left</button></span></div><div class="sp-h">TRAIL</div><div class="sp-grid c4" id="sp-fx"></div></div><div class="sp-row"><span>saved in this browser</span><button id="sp-reset" class="clickable">reset</button></div>';
 document.body.append(sb,sp);
 THEMES.forEach(t=>{const b=document.createElement('button');b.className='clickable';b.dataset.k=t[0];b.style.setProperty('--c1',t[2]);b.style.setProperty('--c2',t[3]);b.innerHTML='<i></i>'+t[1];b.onclick=()=>applyTheme(t[0],true);q('sp-themes').appendChild(b)});
 CURS.forEach(c=>{const b=document.createElement('button');b.className='clickable';b.dataset.k=c[0];b.innerHTML=(c[2]?'<b>'+c[2]+'</b>':c[0]==='system'?'<b>↖</b>':'<img alt="" src="assets/'+(c[0].slice(4).includes('-')?c[0].slice(4):'ring-'+c[0].slice(4))+'.webp">')+c[1];b.onclick=()=>{S.cur=c[0];applyCursor(true)};q('sp-cursors').appendChild(b)});
 FX.forEach(f=>{const b=document.createElement('button');b.className='clickable';b.dataset.k=f[0];b.textContent=f[1];b.onclick=()=>{S.fx=f[0];applyCursor();if(f[0]!=='off')unlockAch('trailer')};q('sp-fx').appendChild(b)});
 sb.onclick=()=>sp.classList.toggle('show');
 q('sp-size').value=S.size;
+q('sp-hc').onclick=()=>{S.hot='c';applyCursor()};q('sp-ht').onclick=()=>{S.hot='tl';applyCursor()};
 q('sp-size').oninput=e=>{S.size=+e.target.value;applyCursor()};
 q('sp-char').oninput=e=>{S.txt=[...e.target.value].slice(0,2).join('');if(S.txt){S.cur='txt';applyCursor(true);unlockAch('cursor_custom')}};
 q('sp-file').onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>2e6){toast('!','image too big, max 2 MB','up_big');return}
  const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,96/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.max(1,im.width*k|0);cv.height=Math.max(1,im.height*k|0);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);S.up=cv.toDataURL('image/png');S.cur='upload';applyCursor(true);unlockAch('cursor_custom')};im.src=r.result};r.readAsDataURL(f)};
-q('sp-reset').onclick=()=>{S={theme:'neon',cur:'ring',txt:'',up:'',size:40,fx:'dots'};q('sp-size').value=40;applyTheme('neon');applyCursor()};
+q('sp-reset').onclick=()=>{S={theme:'neon',cur:'ring',txt:'',up:'',size:40,fx:'dots',hot:'c'};q('sp-size').value=40;applyTheme('neon');applyCursor()};
 T0.theme=a=>{const n=(a||'').trim().toLowerCase();if(!n)return'themes: '+THEMES.map(t=>t[0]).join(', ')+'\nusage: theme <name>';if(!THEMES.some(t=>t[0]===n))return'no such theme. try: '+THEMES.map(t=>t[0]).join(', ');applyTheme(n,true);return'theme: '+n};
 T0.trail=a=>{const n=(a||'').trim().toLowerCase();if(!n)return'trails: '+FX.map(f=>f[0]).join(', ')+'\nusage: trail <name>';if(!FX.some(f=>f[0]===n))return'no such trail. try: '+FX.map(f=>f[0]).join(', ');S.fx=n;applyCursor();if(n!=='off')unlockAch('trailer');return'trail: '+n};
 T0.cursor=a=>{const n=(a||'').trim();if(!n)return'cursors: '+CURS.map(c=>c[0].replace('img:','').replace(/^(ring|cur)-/,'')).join(', ')+'\nor any 1-2 characters: cursor 龍\nor use the STYLE button to upload your own image';
@@ -1580,6 +1596,9 @@ window.xDot=(c,d)=>{const f=S.fx,acc=window.xAcc||'#00fff7',L=d.life;d.x+=d.vx||
  else if(f==='kanji'){c.fillStyle=acc;c.font=(11+9*L)+'px "Noto Sans JP",serif';c.textAlign='center';c.fillText(d.ch,d.x,d.y)}
  else{c.fillStyle=acc;c.globalAlpha=L*.55;c.beginPath();c.arc(d.x,d.y,3*L,0,6.3);c.fill()}
  c.globalAlpha=1};
+
+let ripT;document.addEventListener('mousedown',()=>{const c=q('cursor');c.classList.remove('rip');void c.offsetWidth;c.classList.add('rip');clearTimeout(ripT);ripT=setTimeout(()=>c.classList.remove('rip'),460)},true);
+new MutationObserver(()=>document.body.classList.toggle('sys-wait',q('cursor').classList.contains('loading-state'))).observe(q('cursor'),{attributes:true,attributeFilter:['class']});
 applyTheme(S.theme);applyCursor();
 setInterval(()=>{const cs=getComputedStyle(document.body);window.xAcc=cs.getPropertyValue('--accent').trim()||'#00fff7';window.xDng=cs.getPropertyValue('--danger').trim()||'#ff153f'},400);
 new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)unlockAch('gallery')}),{threshold:.4}).observe(q('art'));
