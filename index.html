@@ -390,6 +390,14 @@ body.sys-cursor.sys-wait,body.sys-cursor.sys-wait *{cursor:progress!important}
 .skill-list .row{grid-template-columns:15rem 1fr}
 .case-spec dt,.skill-list dt{color:var(--accent)}.case-spec dd,.skill-list dd{margin:0;color:var(--dim);line-height:1.6}
 @media(max-width:760px){.case{grid-template-columns:1fr;gap:1.5rem}.case-spec .row,.skill-list .row{grid-template-columns:1fr;gap:.2rem}}
+.brand{display:grid;grid-template-columns:auto 1fr;gap:2rem;align-items:center;margin-top:3rem;padding-top:2rem;border-top:1px dashed var(--mid)}
+.brand-imgs{display:flex;align-items:center;gap:1rem}.brand-imgs img{height:7.5rem;width:auto}.brand-imgs img+img{height:5rem}
+.palette{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin-bottom:1rem}
+.chip{display:flex;flex-direction:column;align-items:flex-start;gap:.2rem;padding:.4rem;background:var(--panel2);border:1px solid var(--mid);color:var(--text);font:.62rem 'Share Tech Mono',monospace;cursor:none;text-align:left}
+.chip i{display:block;width:100%;height:1.6rem;background:var(--chip)}.chip span{color:var(--dim)}.chip:hover{border-color:var(--accent)}
+.sp-colors{justify-content:space-between}.sp-colors label{display:flex;flex-direction:column;align-items:center;gap:.25rem;font-size:.55rem}.sp-colors input[type=color]{width:2.2rem;height:1.6rem;padding:0;border:1px solid var(--mid);background:none;cursor:none}
+#sp-code{width:100%!important;text-align:left!important;font-size:.62rem!important}
+@media(max-width:760px){.brand{grid-template-columns:1fr}.palette{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -673,6 +681,10 @@ body.sys-cursor.sys-wait,body.sys-cursor.sys-wait *{cursor:progress!important}
   <div class="section-header reveal"><span class="section-num">06 //</span><h2 class="section-title">Art</h2><div class="section-line"></div></div>
   <p class="art-note reveal">Avatar decorations for Yapper, drawn in code with Python and Pillow and kept under the 2 MB upload cap. The red dragon at the top of the page is the emblem.</p>
   <div class="art-grid reveal"><figure><img src="assets/ring-reticle.webp" alt="Thin red ring with corner brackets and a crosshair" loading="lazy"><figcaption>reticle</figcaption></figure><figure><img src="assets/ring-null.webp" alt="Red ring with a gap and an error: null label" loading="lazy"><figcaption>null error</figcaption></figure><figure><img src="assets/ring-segfault.webp" alt="Red ring with SEGFAULT lettering and hex addresses" loading="lazy"><figcaption>segfault</figcaption></figure><figure><img src="assets/ring-git.webp" alt="Red ring drawn as a git branch graph with commit nodes" loading="lazy"><figcaption>git graph</figcaption></figure><figure><img src="assets/ring-roulette.webp" alt="Casino roulette wheel as an avatar ring" loading="lazy"><figcaption>roulette royale</figcaption></figure><figure><img src="assets/ring-dragon.webp" alt="Red dragon curled around the ring, asleep, with zzz" loading="lazy"><figcaption>sleepy dragon</figcaption></figure></div>
+  <div class="brand reveal">
+    <div class="brand-imgs"><img src="assets/logo.webp" alt="Tearyū dragon emblem" loading="lazy"><img src="assets/head.webp" alt="Dragon head, red brush strokes" loading="lazy"></div>
+    <div class="brand-side"><div class="sp-h">PALETTE (click to copy)</div><div class="palette"><button class="chip clickable" data-hex="#ff153f" style="--chip:#ff153f"><i></i>blood<span>#ff153f</span></button><button class="chip clickable" data-hex="#00fff7" style="--chip:#00fff7"><i></i>ice<span>#00fff7</span></button><button class="chip clickable" data-hex="#712637" style="--chip:#712637"><i></i>oxblood<span>#712637</span></button><button class="chip clickable" data-hex="#182433" style="--chip:#182433"><i></i>navy<span>#182433</span></button><button class="chip clickable" data-hex="#3a486a" style="--chip:#3a486a"><i></i>steel<span>#3a486a</span></button><button class="chip clickable" data-hex="#c8e6f0" style="--chip:#c8e6f0"><i></i>mist<span>#c8e6f0</span></button><button class="chip clickable" data-hex="#e8b85b" style="--chip:#e8b85b"><i></i>gold<span>#e8b85b</span></button><button class="chip clickable" data-hex="#b5e853" style="--chip:#b5e853"><i></i>lime<span>#b5e853</span></button></div><p class="art-note">The emblem and the dragon head are the two marks I use. <a href="assets/logo.webp" download>emblem</a> · <a href="assets/head.webp" download>head</a></p></div>
+  </div>
 </section>
 
 <section id="now">
@@ -1575,28 +1587,28 @@ try{const sp=localStorage.getItem('xnp');if(sp)nvDecrypt(sp).then(p=>{NVP=p}).ca
 
 // ---- style panel: themes + cursor skins (saved in this browser only)
 ACHIEVEMENTS.push({id:'redwine',icon:'血',name:'SEEING RED',desc:'Try a red theme'},{id:'trailer',icon:'尾',name:'LEAVE A MARK',desc:'Pick a trail effect'},{id:'stylist',icon:'衣',name:'STYLIST',desc:'Change the theme'},{id:'allthemes',icon:'虹',name:'WARDROBE',desc:'Try every theme'},{id:'cursor_swap',icon:'針',name:'POINTER SWAP',desc:'Pick a different cursor'},{id:'cursor_custom',icon:'我',name:'YOUR OWN POINTER',desc:'Make a custom cursor'},{id:'gallery',icon:'絵',name:'GALLERY VISIT',desc:'Look at the art section'});
-const THEMES=[['neon','Neon','#00fff7','#182433'],['crimson','Crimson','#ff153f','#170609'],['blood','Blood','#d4081f','#0a0000'],['oxblood','Oxblood','#c13a50','#1a0a0c'],['ember','Ember','#ff6a1a','#140a05'],['sakura','Sakura','#ff9ec7','#2a1a24'],['amber','Amber','#ffb000','#1a1205'],['gold','Gold','#e8b85b','#14110a'],['ice','Ice','#7fd8ff','#0d1b26'],['void','Void','#a78bfa','#0e0a1a'],['toxic','Toxic','#7dff4a','#08120a'],['paper','Paper','#0a6b6b','#f2efe8'],['mono','Mono','#eaeaea','#111111']];
+const THEMES=[['neon','Neon','#00fff7','#182433'],['crimson','Crimson','#ff153f','#170609'],['blood','Blood','#d4081f','#0a0000'],['oxblood','Oxblood','#c13a50','#1a0a0c'],['ember','Ember','#ff6a1a','#140a05'],['sakura','Sakura','#ff9ec7','#2a1a24'],['amber','Amber','#ffb000','#1a1205'],['gold','Gold','#e8b85b','#14110a'],['ice','Ice','#7fd8ff','#0d1b26'],['void','Void','#a78bfa','#0e0a1a'],['toxic','Toxic','#7dff4a','#08120a'],['paper','Paper','#0a6b6b','#f2efe8'],['mono','Mono','#eaeaea','#111111'],['custom','Custom','#ff153f','#12080b']];
 const CURS=[['ring','Ring','◌','↝'],['dot','Dot','•','◉'],['cross','Cross','+','✛'],['ryu','Dragon','龍','竜'],['blood','Blood','血','血'],['flame','Flame','炎','炎'],['zzz','Sleep','眠','眠'],['moon','Moon','☾','☾'],['img:ring-reticle','Reticle'],['img:ring-null','Null'],['img:ring-segfault','Segfault'],['img:ring-git','Git'],['img:ring-roulette','Roulette'],['img:ring-dragon','Sleepy'],['img:cur-drop','Drop'],['img:cur-blade','Blade'],['img:cur-eye','Eye'],['img:cur-shuriken','Shuriken'],['img:cur-flame','Fire'],['img:cur-moon','Crescent'],['img:cur-pixel','Pixel'],['system','System']];
-const FX=[['off','Off'],['dots','Dots'],['comet','Comet'],['sparks','Sparks'],['embers','Embers'],['blood','Blood'],['pixels','Pixels'],['kanji','Kanji']];
-let S={theme:'neon',cur:'ring',txt:'',up:'',size:40,fx:'dots',hot:'c'};
+const FX=[['off','Off'],['dots','Dots'],['comet','Comet'],['sparks','Sparks'],['embers','Embers'],['blood','Blood'],['pixels','Pixels'],['kanji','Kanji'],['ghost','Ghost'],['rainbow','Rainbow'],['rings','Rings'],['bolt','Bolt'],['petals','Petals']];
+let S={theme:'neon',cur:'ring',txt:'',up:'',size:40,fx:'dots',hot:'c',custom:{accent:'#ff153f',danger:'#ffb347',bg:'#12080b',text:'#ffe8ea'}};
 try{Object.assign(S,JSON.parse(localStorage.getItem('xs')||'{}'))}catch(e){}
 if(S.trail===false)S.fx='off';delete S.trail;
 const seen=new Set(),saveS=()=>{try{localStorage.setItem('xs',JSON.stringify(S))}catch(e){}};
 function markSel(){document.querySelectorAll('#sp-themes button').forEach(b=>b.classList.toggle('sel',b.dataset.k===S.theme));document.querySelectorAll('#sp-cursors button').forEach(b=>b.classList.toggle('sel',b.dataset.k===S.cur));document.querySelectorAll('#sp-fx button').forEach(b=>b.classList.toggle('sel',b.dataset.k===S.fx));[['sp-hc','c'],['sp-ht','tl']].forEach(([i,v])=>{const e=q(i);if(e)e.classList.toggle('sel',S.hot===v)})}
-function applyTheme(t,user){if(user){if(matrixActive)toggleKonami();if(dragonMode)toggleDragonTheme()}S.theme=t;document.documentElement.dataset.theme=t==='neon'?'':t;if(user){seen.add(t);unlockAch('stylist');if(['crimson','blood','oxblood'].includes(t))unlockAch('redwine');if(seen.size>=THEMES.length)unlockAch('allthemes')}markSel();saveS()}
+function applyTheme(t,user){if(user){if(matrixActive)toggleKonami();if(dragonMode)toggleDragonTheme()}S.theme=t;document.documentElement.dataset.theme=t==='neon'?'':t;(CV||[]).forEach(k=>document.documentElement.style.removeProperty(k));if(t==='custom')Object.entries(customVars(S.custom)).forEach(([k,v])=>document.documentElement.style.setProperty(k,v));if(user){seen.add(t);unlockAch('stylist');if(['crimson','blood','oxblood'].includes(t))unlockAch('redwine');if(seen.size>=THEMES.length)unlockAch('allthemes')}markSel();saveS()}
 function applyCursor(user){const c=q('cursor');document.body.classList.toggle('sys-cursor',S.cur==='system');c.classList.remove('img','px');c.style.backgroundImage='';c.style.setProperty('--ct',(S.size*.75)+'px');c.style.setProperty('--cs',S.size+'px');const HOT={'img:cur-blade':[.807,.193],'img:cur-drop':[.503,.078],'img:cur-flame':[.547,.203],'img:cur-pixel':[.214,.089]};const hs=(S.cur==='upload'||S.cur==='txt')?(S.hot==='tl'?[.06,.06]:[.5,.5]):(HOT[S.cur]||[.5,.5]);c.style.setProperty('--hx',hs[0]);c.style.setProperty('--hy',hs[1]);c.style.setProperty('--tx',(-hs[0]*100)+'%');c.style.setProperty('--ty',(-hs[1]*100)+'%');
  const d=CURS.find(x=>x[0]===S.cur);
  if(S.cur.startsWith('img:')||S.cur==='upload'){c.classList.add('img');c.style.backgroundImage='url("'+(S.cur==='upload'?S.up:'assets/'+(S.cur.slice(4).includes('-')?S.cur.slice(4):'ring-'+S.cur.slice(4))+'.webp')+'")';c.classList.toggle('px',S.cur==='img:cur-pixel');window.xCurGlyph='';window.xCurHover='';c.textContent=''}
  else if(S.cur==='txt'){window.xCurGlyph=S.txt||'◌';window.xCurHover=window.xCurGlyph;c.textContent=window.xCurGlyph}
  else if(d&&d[2]){window.xCurGlyph=d[2];window.xCurHover=d[3];c.textContent=d[2]}
- window.xNoTrail=S.fx==='off';window.xGap=S.fx==='comet'?16:S.fx==='off'?40:26;markSel();saveS();if(user&&S.cur!=='ring')unlockAch('cursor_swap')}
+ {const m=/url\("?(.*?)"?\)/.exec(c.style.backgroundImage||'');if(m){const im=new Image();im.src=m[1];window.xGhost={img:im}}else window.xGhost={txt:S.cur==='system'?'↖':(window.xCurGlyph||'◌')}}if(window.xLastFx!==S.fx){dots.length=0;lastP=null;window.xLastFx=S.fx}window.xNoTrail=S.fx==='off';window.xGap=({comet:16,rainbow:18,bolt:28,ghost:45,rings:40,petals:45,off:40})[S.fx]||26;markSel();saveS();if(user&&S.cur!=='ring')unlockAch('cursor_swap')}
 const sb=document.createElement('button');sb.id='style-btn';sb.className='clickable';sb.textContent='STYLE';
 const sp=document.createElement('div');sp.id='style-panel';
 sp.innerHTML='<div class="sp-h">THEME</div><div class="sp-grid" id="sp-themes"></div><div class="sp-cur"><div class="sp-h">CURSOR</div><div class="sp-grid c4" id="sp-cursors"></div><div class="sp-row"><span>your own</span><input type="text" id="sp-char" maxlength="2" placeholder="龍" aria-label="custom cursor character"><label class="sp-file clickable">upload<input type="file" id="sp-file" accept="image/*" hidden></label></div><div class="sp-row"><span>size</span><input type="range" id="sp-size" min="16" max="80" aria-label="cursor size"></div><div class="sp-row"><span>tip of your own</span><span><button id="sp-hc" class="clickable">center</button> <button id="sp-ht" class="clickable">top-left</button></span></div><div class="sp-h">TRAIL</div><div class="sp-grid c4" id="sp-fx"></div></div><div class="sp-row"><span>saved in this browser</span><button id="sp-reset" class="clickable">reset</button></div>';
 document.body.append(sb,sp);
 THEMES.forEach(t=>{const b=document.createElement('button');b.className='clickable';b.dataset.k=t[0];b.style.setProperty('--c1',t[2]);b.style.setProperty('--c2',t[3]);b.innerHTML='<i></i>'+t[1];b.onclick=()=>applyTheme(t[0],true);q('sp-themes').appendChild(b)});
 CURS.forEach(c=>{const b=document.createElement('button');b.className='clickable';b.dataset.k=c[0];b.innerHTML=(c[2]?'<b>'+c[2]+'</b>':c[0]==='system'?'<b>↖</b>':'<img alt="" src="assets/'+(c[0].slice(4).includes('-')?c[0].slice(4):'ring-'+c[0].slice(4))+'.webp">')+c[1];b.onclick=()=>{S.cur=c[0];applyCursor(true)};q('sp-cursors').appendChild(b)});
-FX.forEach(f=>{const b=document.createElement('button');b.className='clickable';b.dataset.k=f[0];b.textContent=f[1];b.onclick=()=>{S.fx=f[0];applyCursor();if(f[0]!=='off')unlockAch('trailer')};q('sp-fx').appendChild(b)});
+FX.forEach(f=>{const b=document.createElement('button');b.className='clickable';b.dataset.k=f[0];b.textContent=f[1];b.onclick=()=>{S.fx=f[0];applyCursor();fxAch(f[0])};q('sp-fx').appendChild(b)});
 sb.onclick=()=>sp.classList.toggle('show');
 q('sp-size').value=S.size;
 q('sp-hc').onclick=()=>{S.hot='c';applyCursor()};q('sp-ht').onclick=()=>{S.hot='tl';applyCursor()};
@@ -1604,9 +1616,9 @@ q('sp-size').oninput=e=>{S.size=+e.target.value;applyCursor()};
 q('sp-char').oninput=e=>{S.txt=[...e.target.value].slice(0,2).join('');if(S.txt){S.cur='txt';applyCursor(true);unlockAch('cursor_custom')}};
 q('sp-file').onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>2e6){toast('!','image too big, max 2 MB','up_big');return}
  const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,96/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.max(1,im.width*k|0);cv.height=Math.max(1,im.height*k|0);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);S.up=cv.toDataURL('image/png');S.cur='upload';applyCursor(true);unlockAch('cursor_custom')};im.src=r.result};r.readAsDataURL(f)};
-q('sp-reset').onclick=()=>{S={theme:'neon',cur:'ring',txt:'',up:'',size:40,fx:'dots',hot:'c'};q('sp-size').value=40;applyTheme('neon');applyCursor()};
+q('sp-reset').onclick=()=>{S={theme:'neon',cur:'ring',txt:'',up:'',size:40,fx:'dots',hot:'c',custom:{accent:'#ff153f',danger:'#ffb347',bg:'#12080b',text:'#ffe8ea'}};q('sp-size').value=40;applyCustomUI();applyTheme('neon');applyCursor()};
 T0.theme=a=>{const n=(a||'').trim().toLowerCase();if(!n)return'themes: '+THEMES.map(t=>t[0]).join(', ')+'\nusage: theme <name>';if(!THEMES.some(t=>t[0]===n))return'no such theme. try: '+THEMES.map(t=>t[0]).join(', ');applyTheme(n,true);return'theme: '+n};
-T0.trail=a=>{const n=(a||'').trim().toLowerCase();if(!n)return'trails: '+FX.map(f=>f[0]).join(', ')+'\nusage: trail <name>';if(!FX.some(f=>f[0]===n))return'no such trail. try: '+FX.map(f=>f[0]).join(', ');S.fx=n;applyCursor();if(n!=='off')unlockAch('trailer');return'trail: '+n};
+T0.trail=a=>{const n=(a||'').trim().toLowerCase();if(!n)return'trails: '+FX.map(f=>f[0]).join(', ')+'\nusage: trail <name>';if(!FX.some(f=>f[0]===n))return'no such trail. try: '+FX.map(f=>f[0]).join(', ');S.fx=n;applyCursor();fxAch(n);return'trail: '+n};
 T0.cursor=a=>{const n=(a||'').trim();if(!n)return'cursors: '+CURS.map(c=>c[0].replace('img:','').replace(/^(ring|cur)-/,'')).join(', ')+'\nor any 1-2 characters: cursor 龍\nor use the STYLE button to upload your own image';
  const nm=c=>c[0].replace('img:','').replace(/^(ring|cur)-/,''),hit=CURS.find(c=>c[0]===n.toLowerCase()||nm(c)===n.toLowerCase());if(hit){S.cur=hit[0];applyCursor(true);return'cursor: '+hit[1]}
  S.txt=[...n].slice(0,2).join('');S.cur='txt';applyCursor(true);unlockAch('cursor_custom');return'cursor: '+S.txt};
@@ -1620,14 +1632,26 @@ window.xPush=(arr,e)=>{const x=e.clientX,y=e.clientY,f=S.fx;
  else if(f==='kanji')arr.push({x,y,vx:0,vy:.6,g:0,ch:KJ[Math.floor(Math.random()*KJ.length)],life:1});
  else if(f==='pixels')arr.push({x:Math.round(x/6)*6,y:Math.round(y/6)*6,life:1});
  else if(f==='comet'){arr.push({x,y,px:lastP?lastP[0]:x,py:lastP?lastP[1]:y,life:1});lastP=[x,y]}
+ else if(f==='ghost'||f==='rings')arr.push({x,y,life:1});
+ else if(f==='rainbow')arr.push({x,y,h:(performance.now()/5)%360,life:1});
+ else if(f==='petals')arr.push({x:x+rnd(-8,8),y,vx:rnd(-.6,.6),vy:rnd(.3,.9),g:0,rot:rnd(0,6),life:1});
+ else if(f==='bolt'){const px=lastP?lastP[0]:x,py=lastP?lastP[1]:y,pts=[[px,py]];for(let i=1;i<4;i++)pts.push([px+(x-px)*i/4+rnd(-9,9),py+(y-py)*i/4+rnd(-9,9)]);pts.push([x,y]);arr.push({x,y,pts,life:1});lastP=[x,y]}
  else arr.push({x,y,life:1})};
-window.xDot=(c,d)=>{const f=S.fx,acc=window.xAcc||'#00fff7',L=d.life;d.x+=d.vx||0;d.vy=(d.vy||0)+(d.g||0);d.y+=d.vy;c.globalAlpha=Math.max(0,L);
+window.xDot=(c,d)=>{try{window.xDot0(c,d)}catch(e){c.globalAlpha=1}};
+window.xDot0=(c,d)=>{const f=S.fx,acc=window.xAcc||'#00fff7',L=d.life;if(f==='ghost'||f==='rings'||f==='petals')d.life+=.02;d.x+=d.vx||0;d.vy=(d.vy||0)+(d.g||0);d.y+=d.vy;c.globalAlpha=Math.max(0,L);
  if(f==='comet'){c.strokeStyle=acc;c.lineCap='round';c.lineWidth=6*L;c.beginPath();c.moveTo(d.px,d.py);c.lineTo(d.x,d.y);c.stroke()}
  else if(f==='sparks'){c.strokeStyle=acc;c.lineWidth=1.6;c.beginPath();c.moveTo(d.x,d.y);c.lineTo(d.x-d.vx*2.5,d.y-d.vy*2.5);c.stroke()}
  else if(f==='embers'){c.fillStyle=Math.random()<.5?'#ff5a1f':(window.xDng||'#ff153f');c.beginPath();c.arc(d.x,d.y,d.r*L,0,6.3);c.fill()}
  else if(f==='blood'){c.fillStyle='#b3001b';c.beginPath();c.ellipse(d.x,d.y,d.r*.7*L,d.r*1.5*L,0,0,6.3);c.fill()}
  else if(f==='pixels'){c.fillStyle=acc;c.fillRect(d.x-3,d.y-3,6,6)}
  else if(f==='kanji'){c.fillStyle=acc;c.font=(11+9*L)+'px "Noto Sans JP",serif';c.textAlign='center';c.fillText(d.ch,d.x,d.y)}
+ else if(f==='ghost'){const G=window.xGhost||{},sz=S.size,cu=q('cursor'),hx=parseFloat(cu.style.getPropertyValue('--hx'))||.5,hy=parseFloat(cu.style.getPropertyValue('--hy'))||.5;c.globalAlpha=L*.5;
+  if(G.img&&G.img.complete&&G.img.naturalWidth){const k=sz/Math.max(G.img.naturalWidth,G.img.naturalHeight),w=G.img.naturalWidth*k,hh=G.img.naturalHeight*k;c.drawImage(G.img,d.x-hx*sz+(sz-w)/2,d.y-hy*sz+(sz-hh)/2,w,hh)}
+  else{const fs=sz*.75;c.fillStyle=acc;c.font=fs+'px "Noto Sans JP",serif';c.textAlign='center';c.textBaseline='middle';c.fillText(G.txt||'◌',d.x+(.5-hx)*fs,d.y+(.5-hy)*fs);c.textBaseline='alphabetic'}}
+ else if(f==='rainbow'){c.fillStyle='hsl('+d.h+',100%,60%)';c.beginPath();c.arc(d.x,d.y,4.5*L,0,6.3);c.fill()}
+ else if(f==='rings'){c.strokeStyle=acc;c.lineWidth=2;c.beginPath();c.arc(d.x,d.y,4+(1-L)*30,0,6.3);c.stroke()}
+ else if(f==='bolt'){c.strokeStyle=acc;c.lineWidth=2.4*L;c.lineJoin='round';c.beginPath();d.pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke();c.strokeStyle='#fff';c.lineWidth=.9*L;c.stroke()}
+ else if(f==='petals'){c.fillStyle='#ff9ec7';c.beginPath();c.ellipse(d.x,d.y,5*L+1,2.6*L+.6,d.rot+d.x*.02,0,6.3);c.fill()}
  else{c.fillStyle=acc;c.globalAlpha=L*.55;c.beginPath();c.arc(d.x,d.y,3*L,0,6.3);c.fill()}
  c.globalAlpha=1};
 
@@ -1651,6 +1675,30 @@ T0.stats=()=>`${5} games · ${THEMES.length} themes · ${CURS.length-1} cursors 
 T0.breakroom=()=>'<span style="color:#e8b85b">Break Room</span> (project: Nelly Smokes)\nvape with a real battery and juice tank, 24 flavors, drinks, smokes,\nan economy in Blue Bucks, 5 games, 110 custom emojis.\nworks in servers, DMs and group chats.\nscroll to the case file on the page for the details.';
 T0.bots=()=>'Break Room (Nelly Smokes)\n宴の給仕 (Attendant of the Dragon Banquet)\nRyugu-Bot\nIdle RPG\nMaid Cafe\nAgent 007 (the big one)';
 ['case','skills'].forEach(id=>{const el=q(id);if(el)new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)unlockAch(id==='case'?'casefile':'skillshelf')}),{threshold:.3}).observe(el)});
+
+
+// ---- pass 9: custom theme builder, ghost + more trails, palette chips
+ACHIEVEMENTS.push({id:'ghost',icon:'幽',name:'GHOST IN THE SHELL',desc:'Turn on the ghost trail'},{id:'tailor',icon:'仕',name:'TAILOR',desc:'Make your own theme'},{id:'spectrum',icon:'虹',name:'DOUBLE RAINBOW',desc:'Try the rainbow trail'},{id:'allfx',icon:'尾',name:'TRAIL BLAZER',desc:'Try every trail effect'},{id:'swatch',icon:'色',name:'COLOR PICKER',desc:'Copy a palette color'});
+var fxSeen=new Set();
+function fxAch(n){if(n!=='off')unlockAch('trailer');if(n==='ghost')unlockAch('ghost');if(n==='rainbow')unlockAch('spectrum');fxSeen.add(n);if(FX.every(f=>f[0]==='off'||fxSeen.has(f[0])))unlockAch('allfx')}
+function hx2(h){h=h.replace('#','');return[0,2,4].map(i=>parseInt(h.slice(i,i+2),16))}
+function mixc(a,b,t){const A=hx2(a),B=hx2(b);return'#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')}
+var CV=['--bg','--panel','--panel2','--accent','--danger','--crimson','--mid','--text','--dim'];
+function customVars(c){const [r,g,b]=hx2(c.bg),dark=(.299*r+.587*g+.114*b)/255<.5;return{'--bg':c.bg,'--panel':mixc(c.bg,c.text,.08),'--panel2':mixc(c.bg,'#000000',dark?.3:.06),'--accent':c.accent,'--danger':c.danger,'--crimson':mixc(c.bg,c.danger,.45),'--mid':mixc(c.bg,c.text,.22),'--text':c.text,'--dim':mixc(c.bg,c.text,.6)}}
+const codeOf=c=>[c.accent,c.danger,c.bg,c.text].map(x=>x.replace('#','')).join('-');
+function applyCustomUI(){const cc=S.custom;['accent','danger','bg','text'].forEach(k=>{const e=q('cc-'+k);if(e)e.value=cc[k]});const cd=q('sp-code');if(cd)cd.value=codeOf(cc);const tb=document.querySelector('#sp-themes button[data-k="custom"]');if(tb){tb.style.setProperty('--c1',cc.accent);tb.style.setProperty('--c2',cc.bg)}}
+function setCustom(c,user){S.custom=c;applyCustomUI();applyTheme('custom',user);if(user)unlockAch('tailor')}
+function parseCode(t){const m=(t||'').match(/[0-9a-f]{6}/gi);return m&&m.length>=4?{accent:'#'+m[0],danger:'#'+m[1],bg:'#'+m[2],text:'#'+m[3]}:null}
+const cs=document.createElement('div');cs.className='sp-cur-theme';
+cs.innerHTML='<div class="sp-h">CUSTOM THEME</div><div class="sp-row sp-colors"><label>accent<input type="color" id="cc-accent"></label><label>alt<input type="color" id="cc-danger"></label><label>bg<input type="color" id="cc-bg"></label><label>text<input type="color" id="cc-text"></label></div><div class="sp-row"><input type="text" id="sp-code" aria-label="theme code, paste one to load it" spellcheck="false"></div>';
+q('sp-themes').after(cs);
+['accent','danger','bg','text'].forEach(k=>{q('cc-'+k).oninput=e=>setCustom({...S.custom,[k]:e.target.value},true)});
+q('sp-code').onchange=e=>{const c=parseCode(e.target.value);if(c)setCustom(c,true);else applyCustomUI()};
+T0.custom=a=>{const c=parseCode(a);if(!c)return'usage: custom <accent>-<alt>-<bg>-<text>  (hex, e.g. '+codeOf(S.custom)+')';setCustom(c,true);return'custom theme: '+codeOf(c)};
+T0.palette=()=>'accent '+(window.xAcc||'')+'\nalt    '+(window.xDng||'')+'\ncode   '+codeOf(S.custom)+'  (your custom theme)';
+T0.ghost=()=>{S.fx='ghost';applyCursor();fxAch('ghost');return'ghost trail on. your cursor leaves copies of itself.'};
+applyCustomUI();applyTheme(S.theme);
+document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const hx=b.dataset.hex;try{navigator.clipboard.writeText(hx).catch(()=>{})}catch(e){}toast('OK','copied '+hx,'chip_'+hx);unlockAch('swatch')});
 
 window.xDbg={TY,M};
 })();
